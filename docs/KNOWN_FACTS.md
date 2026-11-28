@@ -142,7 +142,7 @@ a change to that ongoing convention.
     4 sprites (public, `?cb=`). The stars-owned `/home/stars/boot-firmware.bak.20261127_211639`
     was deleted afterwards. Left for later: `libyuv0` is now autoremovable; the 6.12.75
     image/headers/kbuild packages are still installed and the purged 6.18.33/6.18.34 leave
-    11-file `/lib/modules` stubs; `rpi-eeprom` still held.
+    11-file `/lib/modules` stubs; `rpi-eeprom` still held. *(All done the same day — next entry.)*
     **Martin's first start at boot failed and systemd restarted it 17 s later**
     (`NRestarts=1`): at 00:46:31 the network/DNS was not up yet, the two remote sources
     (`bvmap` on cyberjapandata.gsi.go.jp and `japan-seamless-aerial-z18` on
@@ -151,6 +151,23 @@ a change to that ongoing convention.
     `RestartSec=5`). The installed user unit only has `After=network.target`, which a
     *user* manager cannot use to wait for the system's network-online. Harmless as long as
     `Restart=on-failure` stays, but worth knowing when reading the boot log.
+  - **Deferred cleanup + bootloader update, 2026-11-29** (user asked to do the deferred
+    items right after the 6.18.60 reboot; sudo typed by the user). Purged `libyuv0`, the
+    6.12.75 image/headers/kbuild packages and the rc-state 6.18.33/6.18.34 images (11 in
+    all, per `/var/log/apt/history.log`), and removed the leftover `/lib/modules` dirs
+    that held only generated `modules.*` files — 6.18.39 (fallback) and 6.18.60 remain;
+    `kernel8.img`/`initramfs8` re-checked = 6.18.60 afterwards. **`rpi-eeprom` is no
+    longer held** (28.30 → 28.38): upgrades stay user-attended anyway, and the boot-time
+    `rpi-eeprom-update.service` (`-s -a`) only flashes automatically when the current
+    bootloader is below the package's critical minimum (it logged *Skipping automatic
+    bootloader upgrade. current … >= min …* for 2026-01-09), so a newer package alone
+    does not flash anything. The update was staged with `rpi-eeprom-update -a`
+    (note: plain `rpi-eeprom-update` on a tty asks *Install the update now? [y/N]*) and
+    applied by a reboot at 05:29 JST: bootloader **2026-01-09 → 2026-10-30**
+    (`vcgencmd bootloader_version`), VL805 000138c0 unchanged, the staged
+    `pieeprom.upd`/`recovery.bin` gone from `/boot/firmware`. Back in about a minute:
+    6.18.60, no failed units, `throttled=0x0`, eth0 1000, `/health` 200, `/catalog` 52 / 10 / 4
+    publicly. Martin again needed one automatic retry at boot (`NRestarts=1`, as above).
   - **Measured at 1 Gb/s, 2026-11-11 ([BENCHMARKS.md](BENCHMARKS.md)):** LAN-direct, the Pi
     serves raster tiles at the line rate — `freetown-mapterhorn` 8,022 rps / 112.8 MB/s and
     cold `kitaphoto17` 1,371 rps / 112.2 MB/s (wire TX 121–125 of 125 MB/s) — about ten
