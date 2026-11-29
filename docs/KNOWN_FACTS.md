@@ -591,6 +591,19 @@ a change to that ongoing convention.
   go (backup → scp → sha256 `de2f8b7e…` → `?cb=` → backup deleted), no restart. The
   `hokkaido`/`tokyo` files stay for a 3-week transition (to ~2026-12-18); deleting them
   is to be confirmed with the user then.
+- **`bvmap-koicha-nightsky` deployed, 2026-11-29 09:14 JST** (hfu/stars#20, merged by the user
+  as `425c3561`; deployed after the user's explicit go in this session, at `dwg7/bvmap-koicha`'s
+  request for the `hfu/bvmap-nightsky-globe` site). The koicha port of `bvmap-nightsky`: source
+  `https://stars.optgeo.org/bvmap-koicha` (MLT, z3–16), sprite `bvmap-nightsky` (reused, no new
+  sprite dir), stars' glyphs, 125 layers. Post-merge review here: every `source-layer` exists in
+  the nationwide TileJSON, every icon in the `bvmap-nightsky` sprite; layer order, filters and
+  zoom ranges are identical to `bvmap-koicha-starlight`; the differences from `bvmap-nightsky`
+  are the −1 zoom shift plus the same 12 koicha adaptations the starlight port has (contours
+  from #16 — including the contour colour, `rgba(110,118,110)` → `rgba(93,101,91)` — and
+  road/rail widths from #17). Deploy: `scp` to `.new` → `mv` (new file, nothing to back up) →
+  sha256 `87e7d1f8…` on both sides → `systemctl --user restart martin` (`/health` 200 after
+  7 s, no new errors) → `/catalog` 52 sources / **11 styles** / 4 sprites and
+  `/style/bvmap-koicha-nightsky?cb=` 200, `cf-cache-status: MISS`, JSON-equal to the repo.
 - **More sources the user added themselves (confirmed by the user, 2026-11-27):**
   `ax-asahikawa` (3,414,637 B, 2026-11-23) and `dorayaki-sasebo` (713,970,031 B,
   2026-11-25); `dorayaki-kawazu` was also replaced on 2026-11-22 (83,887,706 B). `/catalog`
