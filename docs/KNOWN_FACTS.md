@@ -774,6 +774,27 @@ a change to that ongoing convention.
   https://stars.optgeo.org/catalog?cb=$(date +%s)`) — an unbusted request can return
   stale pre-change content for up to 4 hours (`cf-cache-status: HIT`).
 
+### Cloudflare response header rule: `Timing-Allow-Origin` for dorayaki (added 2026-12-04)
+- The user created a **Response Header Transform Rule** in the optgeo.org Cloudflare
+  dashboard, named `dorayaki timing-allow-origin`: when hostname equals
+  `stars.optgeo.org` and URI path starts with `/dorayaki-`, set static
+  `Timing-Allow-Origin: *`. Deployed 2026-12-04 between 05:55 JST (header absent) and
+  06:00 JST (present). It was the only active rule of that type. This lives only in
+  Cloudflare: nothing in this repo or on the host configures it.
+- Requested by the dorayaki side so that browser Resource Timing can split time to first
+  byte from download time. On a cache MISS both still include the origin and tunnel, so
+  compare HIT and MISS separately; page JavaScript cannot read `cf-cache-status` (no
+  `Access-Control-Expose-Headers` for it).
+- **Verified 06:00 JST**: present on dorayaki tiles (MISS and HIT), TileJSON (MISS and
+  HIT), 204 (MISS and HIT) and 304 responses, and on the `dorayaki-sasebo`, `-kawazu` and
+  `-numazu` TileJSON. Absent on `/catalog`, `/health`, `bvmap-koicha` (tile and
+  TileJSON), `/style/bvmap-nightsky` and `depot.optgeo.org`. So the rule also applies to
+  responses served from Cloudflare's cache, which the docs pages read beforehand did not
+  state. Browsers holding older copies get it after `max-age=14400` expires.
+- Any future source whose id starts with `dorayaki-` is covered automatically.
+- **Revert**: disable or delete the rule in the dashboard. Martin and cloudflared were not
+  touched.
+
 ### Style.json gatekeeper workflow
 
 - This repo's [styles/](../styles/) directory is the canonical, versioned source for
