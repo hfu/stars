@@ -916,6 +916,53 @@ a change to that ongoing convention.
   so both commits landed on `main`'s own tree instead of an isolated `gh-pages` branch.
   Fixed by adding `--exclude '.git'` alongside the existing `--exclude 'telemetry'`.
 
+### Load observation around the public dorayaki-nagasaki release (2026-11-29 to 12-02 JST)
+- **Method**: a read-only sampler on the host (`/home/stars/loadwatch/`, one CSV row per
+  minute, transient user units, not installed software) ran from 11-29 17:18 to 12-02
+  05:17 JST, starting after the user announced the demo on social media. The CSVs are
+  still on the host, kept as a baseline for dorayaki's client-side change. No server
+  configuration was changed. Nothing is being sampled now.
+- **Totals over ~60 h**: 37,528 tiles returned 200 and 3,812 returned 204. Host TX 25.4 GB
+  (RX 72.9 GB, mostly data-file uploads). Tile latency: 74.5% within 0.25 s, 94.0% within
+  1 s, 98.3% within 2.5 s, mean 0.29 s. No Martin restart and no throttling. Max SoC
+  temperature 73.0 C; minimum available memory 2.43 GB; max established TCP connections
+  (all ports, one snapshot per minute) 403 at 11-30 08:45.
+- **Slow responses follow simultaneous requests for large tiles**, not host CPU, disk or
+  link saturation. Over the first ~37 h, minutes with fewer than 50 connections had 0.2%
+  of responses over 1 s; minutes with 200 or more had 31.6% (mean 1.29 s). A 15-minute
+  run at 4-5 MB/s with only 17-68 connections (12-01 10:07-10:24) had none over 1 s.
+  Sampled dorayaki-nagasaki tiles were 0.6-1.5 MB. Where the requests queue (Martin,
+  cloudflared or the tunnel streams) was not measured.
+- **12-01 21:31 JST: `/health` on localhost did not answer within 5 s** on one sample, the
+  only failure in the run. Connections went from 0 to 343 within a minute; Martin used
+  ~58% of one core; 77% of that minute's responses took over 1 s. Normal at 21:32. This
+  looks like requests queuing inside Martin, not CPU exhaustion (not verified).
+- **11-30 20:32 JST** was a different shape: Martin at 139% of one core, mean 5.6 s, with
+  many z16-17 cache misses, shortly after a file replacement. Martin's resident memory
+  grew by about 2.3 GB in that minute to ~5.1 GB (of 7.8 GB RAM) and had not been
+  released by 12-04. The cause was not established.
+- **`dorayaki-nagasaki.pmtiles` replacements** (by the user's side, in place; file mtime,
+  size, then Martin's reload from its journal): 11-29 14:56, 18.1 GB, 16:40:47-57; 11-30
+  19:03, 27.7 GB, 19:06:52-19:07:01; 12-01 22:17, 39.9 GB, 22:22:53-23:02; 12-02 06:04,
+  41.5 GB, 06:09:27-36. Each reload invalidates that source's tile cache and logs the
+  source as removed for about 9-10 s before adding it back; what requests received in that
+  gap was not checked. Localhost time per tile went from ~0.08 s to ~0.14-0.19 s across
+  the 11-30 19:03 replacement. The 12-01 upload ran at ~28 MB/s inbound for ~25 minutes
+  with the SoC rising from 56 C to 69 C; the 73.0 C peak came just after it (22:22, ~27% total CPU with no network traffic, process not identified).
+- **Host throughput**: about 12 MB/s (~95 Mbit/s) outbound through the tunnel was observed
+  (11-30 10:26-10:30, depot downloads), with cloudflared at 115-131% of one core. This is a
+  floor for the link, not its measured limit.
+- **depot.optgeo.org is being crawled by someone else** (the user says it is not them):
+  the same 8 `.pmtiles` files requested in turn and cancelled, seen in cloudflared's journal
+  at 11-30 10:23-10:30 (~3.0 GB host TX), 12-01 01:17-01:19 (~0.16 GB) and 12-02
+  01:45-01:51 (~1.0 GB). None overlapped tile serving. **User's decision (relayed by the
+  dorayaki orchestration session as the user's words, then confirmed by the user in this
+  session): leave it as is while there is no significant loss** -- no blocking, no
+  configuration change. Report it again if it grows or starts to affect tile serving.
+- **Not measurable server-side**: tile latency by tile size, client-aborted requests and
+  bytes left unsent. Martin keeps no per-request log, and cloudflared logs only some
+  cancellations.
+
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
   port 3000).
