@@ -39,3 +39,4 @@
 {"ts":"2026-12-01T19:02:51Z","changes":[{"kind":"dataset_changed","id":"dorayaki-nagasaki","fields":["bounds"]}]}
 {"ts":"2026-12-02T19:03:26Z","changes":[{"kind":"dataset_changed","id":"dorayaki-nagasaki","fields":["bounds"]}]}
 {"ts":"2026-12-04T19:02:34Z","changes":[{"kind":"dataset_changed","id":"openstreetmap_jp_planet","fields":["planetiler:buildtime","planetiler:githash","planetiler:osm:osmosisreplicationtime","planetiler:version"]}]}
+{"ts":"2026-12-05T19:01:56Z","changes":[{"kind":"dataset_changed","id":"dorayaki-nagasaki","fields":["bounds","name"]}]}
