@@ -211,7 +211,19 @@ a change to that ongoing convention.
 - `loginctl enable-linger stars` has been run (self-linger, no sudo needed) —
   `Linger=yes` confirmed, so `martin.service` starts automatically at boot even with no
   `stars` login session (not yet verified against an actual reboot).
-- Binary: `/home/stars/.local/bin/martin`, version **1.14.0** (upgraded from 1.10.1 via
+- **Update 2026-12-06 11:32 JST: production runs Martin 2.0.0** (official prebuilt
+  `martin-aarch64-unknown-linux-gnu`, checksum and build attestation verified; binary
+  sha256 `0a96d967…`). Approved by the user to fix the per-request TileJSON clone and
+  GHSA-fqq6-m93g-6cm3. The config gained one line, `cache_control: "public,
+  max-age=14400"`, without which 2.x sends `max-age=0` on PMTiles tiles. The catalog now
+  has 54 tile sources (`jma_1saibun_hkd` and `ksj_n03_hkd` also appear under file names),
+  `/ogc` is served, the web UI is still `enable-for-all`, and `/sdf_sprite/` output
+  changed. The 1.14.0 binary is kept for a few days at
+  `/home/stars/loadwatch/m2/martin-1.14.0`. `martin-cp` and `mbtiles` in `~/.local/bin`
+  are old standalone binaries and were not touched. Statements below about 1.14.0
+  behaviour have not all been re-verified on 2.0.0. Details:
+  `benchmarks/20261206T0159Z-dorayaki-latency/martin-2.0.0/trial-and-upgrade.md`.
+- Binary (history): version **1.14.0** (upgraded from 1.10.1 via
   the official prebuilt `martin-aarch64-unknown-linux-gnu` release binary — checksum
   verified, no rebuild needed, install method unchanged: a raw binary, not
   package-managed). **`unstable-cog` remains a non-default, opt-in Cargo feature even in

@@ -55,3 +55,5 @@ sprites:
 styles:
   paths:
     - /home/stars/styles
+
+cache_control: "public, max-age=14400"  # Martin 2.x would otherwise send max-age=0 on PMTiles tiles

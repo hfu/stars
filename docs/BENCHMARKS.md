@@ -356,3 +356,9 @@ cache and directories were not factors. Full numbers, method and options:
 
 This also revisits finding 3: the TileJSON cloning cost is not only a `vbm` matter. **Any
 source with large metadata pays it**; check metadata size when hosting a new archive.
+
+*Update, 2026-12-06 11:32 JST:* production moved to Martin 2.0.0. `dorayaki-nagasaki`
+went from ~370 ms to ~6 ms per tile and from 5.8 to 216 tiles/s at c=6, and TileJSON
+cloning (finding 3) no longer applies per tile. Earlier throughput figures for CPU-bound
+vector sources were measured on 1.x. See
+[`trial-and-upgrade.md`](../benchmarks/20261206T0159Z-dorayaki-latency/martin-2.0.0/trial-and-upgrade.md).
