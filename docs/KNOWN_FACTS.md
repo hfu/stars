@@ -223,6 +223,13 @@ a change to that ongoing convention.
   are old standalone binaries and were not touched. Statements below about 1.14.0
   behaviour have not all been re-verified on 2.0.0. Details:
   `benchmarks/20261206T0159Z-dorayaki-latency/martin-2.0.0/trial-and-upgrade.md`.
+- **Replacing a served `.pmtiles` file on 2.0.0: use `mv -f` over it, never `rm` first.**
+  Tested under 6-way load: no errors and no wrong bytes across 20 swaps; with `rm` the
+  source disappears for the gap and clients get 404s that carry `max-age=14400`.
+  `dorayaki-nagasaki`, `-sasebo` and `-kawazu` were replaced on 2026-12-06 with versions
+  whose metadata shrank from up to 4.07 MB to under 1 kB (the per-tile list and producer
+  file paths were removed); nagasaki at 15:50:17 JST by `mv -f`. Details:
+  `benchmarks/20261206T0159Z-dorayaki-latency/martin-2.0.0/trial-and-upgrade.md`.
 - Binary (history): version **1.14.0** (upgraded from 1.10.1 via
   the official prebuilt `martin-aarch64-unknown-linux-gnu` release binary — checksum
   verified, no rebuild needed, install method unchanged: a raw binary, not
@@ -997,6 +1004,15 @@ a change to that ongoing convention.
   dorayaki orchestration session as the user's words, then confirmed by the user in this
   session): leave it as is while there is no significant loss** -- no blocking, no
   configuration change. Report it again if it grows or starts to affect tile serving.
+- **2026-12-06 15:33-15:49 JST: a much longer depot crawl.** Same 8 archives plus the
+  incoming `.dorayaki-nagasaki.pmtiles.new.slim` (hidden names are listed and downloadable
+  from depot too), then `bvmap-koicha*` at 15:47. About 7.7 GB at ~11.8 MB/s for ~13
+  minutes; cloudflared at 115-140% of one core, whole-host CPU up to 65%, **SoC
+  temperature up to 78.8 C** (throttling begins near 80 C; none occurred, clock stayed at
+  1.8 GHz). Martin served almost no tiles then. The user had decided to leave the crawler
+  alone while it caused no real loss; this was reported to them as the first time it came
+  close to mattering. Options raised (not taken): leave it, rate-limit depot in Cloudflare
+  (could affect legitimate users), better cooling.
 - **Not measurable server-side**: tile latency by tile size, client-aborted requests and
   bytes left unsent. Martin keeps no per-request log, and cloudflared logs only some
   cancellations.

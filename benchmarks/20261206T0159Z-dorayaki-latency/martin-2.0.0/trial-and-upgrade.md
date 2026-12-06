@@ -49,3 +49,30 @@ The 1.14.0 binary is kept for a few days at `/home/stars/loadwatch/m2/martin-1.1
 (sha256 `8bff5bce…83e78105a7c`). Copy it over `/home/stars/.local/bin/martin` via a
 temporary name, remove the `cache_control` line from the config, and
 `systemctl --user restart martin`.
+
+## Replacing a served file: `mv -f`, not `rm` (tested 2026-12-06 11:58 JST)
+`t4.py`: a throwaway Martin 2.0.0 served a synthetic archive (3,000 tiles, 8 leaf
+directories). Two versions held identical tiles but different metadata sizes, so every
+data offset differed. Six threads read random tiles while the file was swapped.
+- `mv -f` over the served file, 20 swaps: 83,166 requests, all with the right bytes, no
+  errors; every tile correct afterwards. The log shows only "Updated source".
+- `rm`, wait 1 s, `mv`, 7 swaps: 12,608 responses of 404 `Source ... does not exist`,
+  each with `cache-control: public, max-age=14400` (the global `cache_control` applies to
+  404s too), so a 404 seen during the gap can be cached for up to 4 h.
+- Use `mv -f`. Not tested at 66 GB, but a rename does not depend on size.
+
+## Slim-metadata replacement of the dorayaki archives (2026-12-06, done by the dorayaki side)
+- sasebo and kawazu: `rm`, 8 s, `mv -n` at 11:55:52 and 11:56:11; each was off the
+  catalog for about 8 s (log: Removed then Added source); no request hit the gap
+  (no "does not exist" lines). Tiles identical to the 1.14.0 snapshot; metadata 648 B and
+  542 B.
+- nagasaki: the new file (66,577,700,681 B, sha256 `3037b55c…91c3ed`) arrived at
+  12:44; `precheck.py` (read only) found the same 61,786 tile ids and sizes, one constant
+  offset shift (-589,847 B), 320 compared tiles byte-identical, header fields and non-
+  `dorayaki` metadata unchanged, metadata 589 B instead of 590,436 B, no producer paths.
+  Replaced with `mv -f` at **15:50:17 JST**: log "Updated source" only, no gap.
+  `postswap.py`: 120 random tiles equal to the file's bytes, TileJSON 1,214 B (was
+  4,693,166 B), catalog 54/11/4/12. 360 of the 363 snapshot responses identical; the 3
+  differing ones are the TileJSONs of nagasaki, sasebo and kawazu. Tile cost on the host:
+  median 8.8 ms over 120 random tiles. The edge's copy of the old TileJSON (age 3.9 h)
+  expires on its own at 4 h.

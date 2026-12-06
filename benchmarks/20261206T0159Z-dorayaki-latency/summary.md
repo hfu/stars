@@ -171,8 +171,8 @@ timeout.
 A is the smallest change with the largest expected effect.
 
 *Update, 2026-12-06:* the owner dropped C and D. B was carried out at 11:32 JST (see
-`martin-2.0.0/trial-and-upgrade.md`). A is being prepared with the dorayaki side and
-still matters for the 4 MB TileJSON.
+`martin-2.0.0/trial-and-upgrade.md`). A was carried out the same day by the dorayaki side: nagasaki, sasebo and
+kawazu now have under-1 kB metadata (TileJSON 4.69 MB to 1.2 kB, replaced 15:50 JST).
 
 ## Corrections to earlier readings
 Reports between 11-29 and 12-04 attributed slow responses mainly to large tiles queuing,
