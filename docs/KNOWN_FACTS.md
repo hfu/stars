@@ -954,6 +954,11 @@ a change to that ongoing convention.
   run at 4-5 MB/s with only 17-68 connections (12-01 10:07-10:24) had none over 1 s.
   Sampled dorayaki-nagasaki tiles were 0.6-1.5 MB. Where the requests queue (Martin,
   cloudflared or the tunnel streams) was not measured.
+  *Correction 2026-12-06:* the main origin-side cause was not tile size. Every
+  `dorayaki-nagasaki` request cost 0.1-0.4 s of CPU because Martin 1.14.0 deep-clones the
+  source's multi-MB metadata per request; large tiles add transfer time on top. See
+  `benchmarks/20261206T0159Z-dorayaki-latency/summary.md`. The same mechanism most likely
+  explains the `/health` timeout and the memory growth below (the latter is inference).
 - **12-01 21:31 JST: `/health` on localhost did not answer within 5 s** on one sample, the
   only failure in the run. Connections went from 0 to 343 within a minute; Martin used
   ~58% of one core; 77% of that minute's responses took over 1 s. Normal at 21:32. This

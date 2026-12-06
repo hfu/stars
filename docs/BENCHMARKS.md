@@ -344,3 +344,15 @@ Martin slowing as it ages, **not proven** (one sample per age; nothing was varie
 purpose). Run-to-run variance at one age is unmeasured: a second repeat was abandoned when
 the benchmark machines became unreachable. Treat `vbm` as ~290–420 rps CPU-bound until this
 is settled.
+
+## 2026-12-06 — dorayaki-nagasaki latency breakdown (measurement only, c ≤ 6)
+
+Every request to `dorayaki-nagasaki` (tile, 204, 404, 304) cost **~370 ms of Pi CPU**,
+against ~8 ms for `dorayaki-sasebo`: its PMTiles metadata is 4.07 MB and Martin 1.14.0
+deep-clones it per request (maplibre/martin#3323, fixed in the 2.0.0 line). Origin capacity
+for that source is about 6 requests/s. Proven by an A/B on identical tiles. Disk, page
+cache and directories were not factors. Full numbers, method and options:
+[`summary.md`](../benchmarks/20261206T0159Z-dorayaki-latency/summary.md).
+
+This also revisits finding 3: the TileJSON cloning cost is not only a `vbm` matter. **Any
+source with large metadata pays it**; check metadata size when hosting a new archive.
