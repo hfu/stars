@@ -111,9 +111,18 @@ unchanged:
   all tile serving) → restart → verify via cache-busted `curl .../catalog` → delete the
   backup. **Swapping an existing pmtiles file's *content* at its already-registered path
   needs no restart at all** — Martin's fs-watch reload (built in since upstream v1.11.0,
-  active here since the 1.14.0 upgrade) picks up an atomic `scp`-to-`.new`-then-`mv`
-  replacement within seconds. Same behavior as styles/ now: new registration needs a
-  restart, in-place content changes don't.
+  active here since the 1.14.0 upgrade, still active on 2.0.0) picks up an atomic
+  `scp`-to-`.new`-then-`mv` replacement within seconds. Same behavior as styles/ now: new
+  registration needs a restart, in-place content changes don't. On 2.0.0, replace with
+  `mv -f` over the served file and **never `rm` it first** — the gap makes Martin answer
+  404 with `max-age=14400`, which Cloudflare then caches (tested 2026-12-06, see
+  KNOWN_FACTS). Prefer staging the `.new` file outside `/home/stars/data` (same
+  filesystem, so `mv` stays atomic): a dot-name there does not hide it — dot-files are
+  listed and downloadable via `depot.optgeo.org`, and a crawler fetched one on
+  2026-12-06.
+- **The `cache_control: "public, max-age=14400"` line in config.yaml is load-bearing on
+  Martin 2.x** — without it, 2.x sends `max-age=0` on PMTiles tiles and Cloudflare stops
+  caching them. Don't drop it in a config PR.
 
 ## PR review checklist and escalation rules
 
@@ -164,16 +173,27 @@ Applies to both gatekeeper roles above.
 - No `/opt/stars` checkout anywhere; this repo has never been deployed there. GitHub
   `origin` has README.md, docs/, systemd/, .github/, .gitignore, `styles/`,
   `config/martin.yaml`, and CONTRIBUTING.md all pushed to `main`.
-- Martin **v1.14.0** (upgraded from 1.10.1 via the official prebuilt
-  `martin-aarch64-unknown-linux-gnu` release binary — a raw binary at
-  `/home/stars/.local/bin/martin`, not package-managed). Config at
-  `/home/stars/.config/martin/config.yaml`, data at `/home/stars/data`, styles at
-  `/home/stars/styles`, supervised by `systemctl --user` (see hard rules above), linger
-  enabled for `stars` so it survives reboot without a login session.
-- **Still no COG support** — `unstable-cog` remains a non-default opt-in Cargo feature
-  even in 1.14.0, so `abidjan.tif` (a COG) has not been deployed; upgrading Martin's
-  version alone doesn't add COG support, a separate `--features=unstable-cog` build
-  would be needed.
+- Martin **v2.0.0** since 2026-12-06 11:32 JST (1.10.1 → 1.14.0 → 2.0.0, each via the
+  official prebuilt `martin-aarch64-unknown-linux-gnu` release binary — a raw binary at
+  `/home/stars/.local/bin/martin`, not package-managed; the 1.14.0 rollback copy was
+  deleted 2026-12-09 after three stable days, re-download from the GitHub release if
+  ever needed). Config at `/home/stars/.config/martin/config.yaml`, data at
+  `/home/stars/data`, styles at `/home/stars/styles`, supervised by `systemctl --user`
+  (see hard rules above), linger enabled for `stars` so it survives reboot without a
+  login session. 2.0.0 also serves `/ogc` and a new web UI (`--webui enable-for-all`),
+  and logs out-of-range/unknown-source requests at ERROR; see KNOWN_FACTS for the full
+  list of 2.0.0 differences.
+- **No COG support** — `unstable-cog` was a non-default opt-in Cargo feature through
+  1.14.0, so `abidjan.tif` (a COG) has not been deployed. Whether that changed in 2.0.0
+  has not been checked; upgrading alone isn't assumed to add it.
+- **The system journal is volatile** (Raspberry Pi OS's
+  `/usr/lib/systemd/journald.conf.d/40-rpi-volatile-storage.conf`; checked 2026-12-06):
+  it lives in `/run/log/journal`, capped at ~156 MB, and is lost on every reboot —
+  `/var/log/journal` exists but is empty. Don't count on journal history from before the
+  last boot. Martin itself writes no per-request access log on 2.0.0 (only errors), and
+  Caddy (`depot`) has no `log` directive.
+- Load-watch tooling and baseline CSVs (2026-11-29..12-02 and 12-06..07, 1-minute
+  samples) are kept on the host in `/home/stars/loadwatch/`.
 - `data/` in this repo remains gitignored (large binary files don't belong in git);
   `config/martin.yaml` and `styles/*.json` are tracked and canonical (see the gatekeeper
   sections above).

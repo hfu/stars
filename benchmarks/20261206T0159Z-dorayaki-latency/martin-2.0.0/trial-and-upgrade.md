@@ -46,7 +46,12 @@ replace the binary, restart, roll back automatically if the catalog did not comp
 
 ## Rollback
 The 1.14.0 binary is kept for a few days at `/home/stars/loadwatch/m2/martin-1.14.0`
-(sha256 `8bff5bce…83e78105a7c`). Copy it over `/home/stars/.local/bin/martin` via a
+(sha256 `8bff5bce…83e78105a7c`). **Deleted 2026-12-09** (with the rest of
+`loadwatch/m2/`) after three stable days; to roll back now, re-download the 1.14.0
+`martin-aarch64-unknown-linux-gnu` release asset and check it against that sha256.
+`after.py`, `swapcheck.py`, `snapshot-1.14.0.json` and `trial-configs/` were copied here
+from `m2/` before deletion (`config.candidate.yaml` was identical to
+`config/martin.yaml`, so it is not duplicated). Copy it over `/home/stars/.local/bin/martin` via a
 temporary name, remove the `cache_control` line from the config, and
 `systemctl --user restart martin`.
 

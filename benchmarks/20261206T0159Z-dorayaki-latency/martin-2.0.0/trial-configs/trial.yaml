@@ -1,0 +1,59 @@
+pmtiles:
+  paths:
+    - /home/stars/data
+  sources:
+    pmtiles_jma_1saibun_hkd: /home/stars/data/jma_1saibun_hkd.pmtiles
+    pmtiles_ksj_n03_hkd: /home/stars/data/ksj_n03_hkd.pmtiles
+    japan-seamless-aerial-z18: https://data.source.coop/smartmaps/japan-seamlessphoto/pmtiles/z18.pmtiles
+    seamlessphoto512: https://data.source.coop/smartmaps/japan-seamlessphoto/pmtiles/seamlessphoto512.pmtiles
+    glup2030_zoning: /home/stars/data/glup2030_zoning.pmtiles
+    bvmap: https://cyberjapandata.gsi.go.jp/xyz/optimal_bvmap-v1/optimal_bvmap-v1.pmtiles
+    openstreetmap_jp_planet: https://tile.openstreetmap.jp/static/planet.pmtiles
+    overture_buildings: https://dev.smellman.org/static/overture-latest/buildings.pmtiles
+    overture_base: https://dev.smellman.org/static/overture-latest/base.pmtiles
+    overture_addresses: https://dev.smellman.org/static/overture-latest/addresses.pmtiles
+    overture_divisions: https://dev.smellman.org/static/overture-latest/divisions.pmtiles
+    overture_places: https://dev.smellman.org/static/overture-latest/places.pmtiles
+    overture_transportation: https://dev.smellman.org/static/overture-latest/transportation.pmtiles
+    gaez-aez33: /home/stars/data/gaez-aez33.pmtiles
+    gaez-aez57: /home/stars/data/gaez-aez57.pmtiles
+    hih-access-urban: /home/stars/data/hih-access-urban.pmtiles
+    hih-access-urban-weighted: /home/stars/data/hih-access-urban-weighted.pmtiles
+    hih-access-port: /home/stars/data/hih-access-port.pmtiles
+    hih-fishfarm-closed: /home/stars/data/hih-fishfarm-closed.pmtiles
+    hih-fishfarm-open: /home/stars/data/hih-fishfarm-open.pmtiles
+    hih-fishfarm-extensive: /home/stars/data/hih-fishfarm-extensive.pmtiles
+    hih-fishfarm-closed-final: /home/stars/data/hih-fishfarm-closed-final.pmtiles
+    hih-cod-cassava-score: /home/stars/data/hih-cod-cassava-score.pmtiles
+    hih-cod-cocoa-score: /home/stars/data/hih-cod-cocoa-score.pmtiles
+    hih-cod-coffee-score: /home/stars/data/hih-cod-coffee-score.pmtiles
+    hih-cod-maize-score: /home/stars/data/hih-cod-maize-score.pmtiles
+    hih-cod-palmoil-score: /home/stars/data/hih-cod-palmoil-score.pmtiles
+    hih-cod-wheat-score: /home/stars/data/hih-cod-wheat-score.pmtiles
+    hih-cod-livestock-score: /home/stars/data/hih-cod-livestock-score.pmtiles
+    hih-caf-cassava-score: /home/stars/data/hih-caf-cassava-score.pmtiles
+    hih-civ-cereal-score: /home/stars/data/hih-civ-cereal-score.pmtiles
+    hih-civ-fruits-score: /home/stars/data/hih-civ-fruits-score.pmtiles
+    hih-civ-vegetables-score: /home/stars/data/hih-civ-vegetables-score.pmtiles
+    hih-civ-dairy-score: /home/stars/data/hih-civ-dairy-score.pmtiles
+    hih-civ-livestock-score: /home/stars/data/hih-civ-livestock-score.pmtiles
+
+fonts:
+  paths:
+    - /home/stars/fonts
+
+sprites:
+  paths:
+    # One directory per sprite: Martin takes the directory's own name as the sprite id and
+    # prefixes icon names with any subdirectory, so pointing at the parent would publish
+    # /sprite/sprites with icons called "positron/circle-11".
+    - /home/stars/sprites/positron
+    - /home/stars/sprites/optimal-bvmap
+    - /home/stars/sprites/bvmap-starlight
+    - /home/stars/sprites/bvmap-nightsky
+
+styles:
+  paths:
+    - /home/stars/styles
+
+listen_addresses: 127.0.0.1:3999

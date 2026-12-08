@@ -219,7 +219,14 @@ a change to that ongoing convention.
   has 54 tile sources (`jma_1saibun_hkd` and `ksj_n03_hkd` also appear under file names),
   `/ogc` is served, the web UI is still `enable-for-all`, and `/sdf_sprite/` output
   changed. The 1.14.0 binary is kept for a few days at
-  `/home/stars/loadwatch/m2/martin-1.14.0`. `martin-cp` and `mbtiles` in `~/.local/bin`
+  `/home/stars/loadwatch/m2/martin-1.14.0`. **Update 2026-12-09:** after three days with
+  no restart, no 5xx and a flat memory curve (24 h watch 12-06 11:48–12-07 11:47: Martin
+  RSS 462 → max 729 → 669 MB, peak 12 req/s, SoC max 78.8 °C during a depot crawl with
+  `throttled=0x0`), the 1.14.0 binary and the trial/latency work directories
+  (`loadwatch/m2/`, `loadwatch/lat/`) were deleted with the user's approval; the small
+  scripts, trial configs and the 1.14.0 response snapshot were copied into the benchmark
+  directory first. `loadwatch/` now holds only the sampler scripts and baseline CSVs.
+  `martin-cp` and `mbtiles` in `~/.local/bin`
   are old standalone binaries and were not touched. Statements below about 1.14.0
   behaviour have not all been re-verified on 2.0.0. Details:
   `benchmarks/20261206T0159Z-dorayaki-latency/martin-2.0.0/trial-and-upgrade.md`.
@@ -407,6 +414,19 @@ a change to that ongoing convention.
     and every tile ERROR with its message. What *is* still true: there is no per-request
     access log (no path/status line per request at the default level), and ERROR lines
     don't name the source.
+  - **Correction (2026-12-06): the journal is no longer persistent.** Raspberry Pi OS
+    ships `/usr/lib/systemd/journald.conf.d/40-rpi-volatile-storage.conf` (volatile
+    storage); `/var/log/journal` exists but is empty, and the journal lives in
+    `/run/log/journal` (runtime cap ~156 MB; 32 MB after a week), starting at the
+    2026-11-29 05:28 boot — `journalctl --list-boots` shows only that boot. Everything
+    before that boot, including the history quoted above, is gone, and future reboots will
+    clear it again. When or why this changed is not established (the drop-in directory's
+    mtime is 2026-11-08 23:36, the same night as a dpkg run). On Martin 2.0.0, successful
+    requests are still not logged even at `RUST_LOG=debug` (checked on a throwaway
+    instance on 127.0.0.1:3999); error lines now carry error text naming the source plus
+    `http.method`, `http.route`, `http.host` and `http.client_ip` fields. Caddy (`depot.optgeo.org`) has no `log`
+    directive, so no access log exists for it either; cloudflared only logs cancelled
+    requests, with a Cloudflare edge IP rather than the client's.
   - **These logs would have caught both directory-cache outages.** Every failing request
     logs `An error occurred with the directory cache: Moka cache fetch error: IO Error
     Invalid gzip header` (~3 lines per request). Grouping by Martin PID shows two separate

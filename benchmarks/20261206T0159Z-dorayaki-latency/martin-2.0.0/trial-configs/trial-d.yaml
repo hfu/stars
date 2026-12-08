@@ -1,0 +1,5 @@
+listen_addresses: 127.0.0.1:3999
+cache_control: "public, max-age=14400"
+pmtiles:
+  paths:
+    - /home/stars/loadwatch/m2/hot4
