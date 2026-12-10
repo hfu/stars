@@ -1037,6 +1037,35 @@ a change to that ongoing convention.
   bytes left unsent. Martin keeps no per-request log, and cloudflared logs only some
   cancellations.
 
+### EqualTiles bundles from bvmapet (added 2026-12-11)
+
+The user decided that bvmapet's delivery is served from this host. Two PMTiles bundles
+and their manifests are in `/home/stars/data`:
+
+| Source ID / file stem | Bytes | SHA-256 | Tiles (order 11–14) |
+|---|---|---|---|
+| `equaltiles-sapporo-face1` | 13,942,498 | `87f3b6de28c8329dd5c345924df9bdbeae6a01e6bd9989ce70f5e98d57e2948f` | 974 |
+| `equaltiles-syowa-face8` | 1,626,978 | `78dd17cb197c2262a75da60c3c32f5c4916abf3bd384497988330b4ab96e2728` | 108 |
+
+- Public URLs: `https://depot.optgeo.org/<stem>.pmtiles` (what the bvmapet site reads)
+  and `https://depot.optgeo.org/<stem>.manifest.json`.
+- **Tile addresses are HEALPix face coordinates (order/x/y, y up), not Web Mercator.**
+  Martin lists and serves them like any other source (`https://stars.optgeo.org/<stem>`),
+  and the TileJSON `bounds` are ordinary lon/lat, so a Web Mercator viewer will not draw
+  them correctly. The user accepted that they appear in the catalog.
+- Attribution is the one in each manifest, embedded in the PMTiles metadata and shown in
+  TileJSON.
+- Added without a config change or restart: staged outside `/home/stars/data`, SHA-256
+  checked on the host, moved in with `mv -n`; Martin registered both by itself
+  (`/catalog` 54 → 56, same PID, `NRestarts=0`).
+- Verified after the move: TileJSON, one real tile per bundle through Martin (identical
+  to the tile in the bundle), depot Range 206 with CORS for `https://hfu.github.io`,
+  OPTIONS 204, full download SHA-256, manifests byte-identical. Not checked: rendering in
+  the bvmapet client.
+- depot sends `cache-control: max-age=14400`. Replacing a bundle under the same name
+  could mix old and new byte ranges in a client for up to 4 hours; a new file name per
+  version avoids that. Overwriting needs the user's confirmation either way.
+
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
   port 3000).
