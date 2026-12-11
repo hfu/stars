@@ -1073,6 +1073,31 @@ and their manifests are in `/home/stars/data`:
   and checks as above (three tiles compared through Martin); `/catalog` 56 → 57, no
   restart.
 
+### depot ignores `Range` on large files (found 2026-12-12)
+
+Measured with `HEAD` plus a `Range: bytes=0-…` header on `depot.optgeo.org`, one file per
+row (sizes from `host-inventory.json`):
+
+| Size | Answer | `cf-cache-status` |
+|---|---|---|
+| 64, 84, 217, 359 MB | 206 | MISS |
+| 783 MB, 3.15 GB, 7.4 GB, 13.7 GB, 21.8 GB, 66.6 GB, 190 GB, 275 GB | **200 with the full `content-length`** | BYPASS |
+
+- A real `GET` with `Range: bytes=0-16383` on `bvmap-koicha-hokkaido.pmtiles` (3.15 GB)
+  streamed the whole body: 1.4 GB had arrived when the request was stopped (no load or
+  `net_tx_errors` change was seen). So a client that reads a PMTiles archive from depot with
+  range requests downloads the entire file on every read once the file is over the limit.
+- The boundary lies somewhere between 359 and 783 MB. Cloudflare's usual 512 MB cache-size
+  limit would explain it, but that is a hypothesis, not checked here; whether a Cloudflare
+  setting or plan change lifts it is also unchecked.
+- Practical rules: a PMTiles archive meant to be read directly from depot by browsers must
+  stay below about 360 MB (the largest size verified to work), or be split, or be reached
+  through Martin (`https://stars.optgeo.org/<source>/{z}/{x}/{y}`, which is not affected —
+  tile responses are small). To probe a large file, use `HEAD`, never a ranged `GET`.
+- Consequence for the bvmapet EqualTiles `hokkaido` bundle: the full Hokkaido extent is
+  estimated at roughly 0.4 GB through order 12, 1 GB through order 13 and 1.6 GB through
+  order 14 (±50%), so only the shallow orders can be one directly-read file.
+
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
   port 3000).
