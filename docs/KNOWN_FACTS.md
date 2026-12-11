@@ -1065,6 +1065,13 @@ and their manifests are in `/home/stars/data`:
 - depot sends `cache-control: max-age=14400`. Replacing a bundle under the same name
   could mix old and new byte ranges in a client for up to 4 hours; a new file name per
   version avoids that. Overwriting needs the user's confirmation either way.
+- **Added later on 2026-12-11: `equaltiles-hokkaido-face1`** (86,873,668 B, SHA-256
+  `b1722d0a4d343e77fc42b37ffccbe406aaa8913aa4f1d2108d1b6608a4cc4b8c`, 48,655 tiles,
+  order 11–14; an initial Hokkaido version covering parts of Sapporo, Soya and Etorofu).
+  Its manifest lists the coverage `boxes`; empty cells are not written. The first box is
+  the same area as `equaltiles-sapporo-face1`, which was left in place. Same procedure
+  and checks as above (three tiles compared through Martin); `/catalog` 56 → 57, no
+  restart.
 
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
