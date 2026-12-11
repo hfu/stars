@@ -1090,6 +1090,22 @@ row (sizes from `host-inventory.json`):
 - The boundary lies somewhere between 359 and 783 MB. Cloudflare's usual 512 MB cache-size
   limit would explain it, but that is a hypothesis, not checked here; whether a Cloudflare
   setting or plan change lifts it is also unchecked.
+- **Update 2026-12-12 — measured more finely** (with the user's approval, four valid PMTiles
+  files padded with zeros to the sizes below were put in `/home/stars/data`, probed with
+  `HEAD` + `Range: bytes=0-16383`, and deleted again within minutes; Martin registered and
+  removed them by itself, no restart):
+
+  | Size (bytes) | Answer | `cf-cache-status` |
+  |---|---|---|
+  | 359,196,109 / 420,000,000 / 480,000,000 / 520,000,000 | 206 | MISS |
+  | 600,000,000 | **200 with the full `content-length`** | BYPASS |
+
+  A real `GET` with `Range: bytes=519999900-519999999` on the 520 MB file returned 206 with
+  100 bytes. So the boundary is between 520,000,000 and 600,000,000 bytes, which fits
+  Cloudflare's 512 MiB (536,870,912 B) cache-size limit; the exact byte was not pinned down
+  (it would take two more files, at 536,870,912 and 536,870,913 B). Working rule: keep a
+  directly-read archive **below 512 MiB with some margin** (say 500 MB), not the 360 MB
+  written above, which is only the size verified first.
 - Practical rules: a PMTiles archive meant to be read directly from depot by browsers must
   stay below about 360 MB (the largest size verified to work), or be split, or be reached
   through Martin (`https://stars.optgeo.org/<source>/{z}/{x}/{y}`, which is not affected —
