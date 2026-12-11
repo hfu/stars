@@ -42,3 +42,4 @@
 {"ts":"2026-12-05T19:01:56Z","changes":[{"kind":"dataset_changed","id":"dorayaki-nagasaki","fields":["bounds","name"]}]}
 {"ts":"2026-12-06T19:01:56Z","changes":[{"kind":"dataset_added","id":"jma_1saibun_hkd"},{"kind":"dataset_added","id":"ksj_n03_hkd"}]}
 {"ts":"2026-12-08T19:01:57Z","changes":[{"kind":"dataset_changed","id":"dorayaki-nagasaki","fields":["name"]}]}
+{"ts":"2026-12-11T19:02:27Z","changes":[{"kind":"dataset_added","id":"equaltiles-hokkaido-face1"},{"kind":"dataset_added","id":"equaltiles-sapporo-face1"},{"kind":"dataset_added","id":"equaltiles-syowa-face8"},{"kind":"dataset_changed","id":"openstreetmap_jp_planet","fields":["planetiler:osm:osmosisreplicationtime"]},{"kind":"file_added","id":"equaltiles-hokkaido-face1","size":86873668},{"kind":"file_added","id":"equaltiles-sapporo-face1","size":13942498},{"kind":"file_added","id":"equaltiles-syowa-face8","size":1626978}]}
