@@ -1114,6 +1114,30 @@ row (sizes from `host-inventory.json`):
   estimated at roughly 0.4 GB through order 12, 1 GB through order 13 and 1.6 GB through
   order 14 (±50%), so only the shallow orders can be one directly-read file.
 
+### Martin 2.0.0 rejects gzip-compressed MLT PMTiles (found 2026-12-13)
+
+**Do not put a PMTiles archive with MLT tiles and gzip tile compression directly in
+`/home/stars/data`.** Martin 2.0.0 answers `Format Mlt and compression Gzip are not yet
+supported`, and:
+
+- **Running Martin:** the hot reload fails as a whole ("reload apply failed; retaining
+  baseline for retry", WARN in the journal). The other sources keep being served, but other
+  changes in the directory are presumably held back until the file is gone (not tested).
+- **Starting Martin:** startup **aborts**, so no tile source is served at all. A reboot or
+  restart while such a file is present takes the whole tile server down.
+
+MLT archives with uncompressed tiles (PMTiles `tile_compression` = 1) are served normally;
+`bvmap-koicha*` are of that kind. Check byte 98 of the header (2 = gzip) and byte 99
+(6 = MLT) before placing an MLT file.
+
+Subfolders of `/home/stars/data` are **not** scanned by Martin, neither at startup nor
+while running (tested with a short-lived second instance on another port), while Caddy on
+`depot` serves them as static files.
+
+Seen with `equaltiles-hokkaido-face1.mltv1.pmtiles` (359,584,816 B): it was in the data
+directory from 08:22:14 to about 08:22:54 JST on 2026-12-13, then moved out again. No
+restart happened and the existing sources stayed up.
+
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
   port 3000).
