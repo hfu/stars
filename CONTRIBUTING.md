@@ -76,8 +76,8 @@ including contributors with their own `scp` access.
 ### Limits to check before placing
 
 - A PMTiles archive that browsers read directly from `depot` must stay **under about
-  500 MB**: above roughly 512 MiB `depot` ignores `Range` and sends the whole file. Serve
-  larger archives as tiles through Martin.
+  500 MB**: above roughly 512 MiB the first request gets the whole file (`200`) instead of
+  the range, which breaks readers. Serve larger archives as tiles through Martin.
 - **No gzip-compressed MLT archives** in `data`: Martin 2.0.0 cannot read them and fails to
   start while one is there.
 

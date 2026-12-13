@@ -1116,6 +1116,23 @@ row (sizes from `host-inventory.json`):
   estimated at roughly 0.4 GB through order 12, 1 GB through order 13 and 1.6 GB through
   order 14 (±50%), so only the shallow orders can be one directly-read file.
 
+**Correction 2026-12-14 — the statement above is wrong about which requests fail.** Ranges
+are not ignored on every read. Measured on files of 783 MB to 13.7 GB:
+
+- The **first** request to a large file got **200 with the full length**, whatever the byte
+  position (4 of 4 files). Later requests got **206** with a correct `Content-Range`,
+  including at 2 GiB and at the end of a 3.15 GB file (`cf-cache-status: BYPASS`). The
+  earlier tests sent only one request per file, all from offset 0.
+- How long Cloudflare remembers that a file is uncacheable is not measured, nor whether it
+  is per data centre. It had lapsed after two days.
+- An aborted first request seems to keep pulling the whole file from the Pi (a single
+  11 MB/s transfer of several GB was seen right after the probes; inferred from timing).
+- The origin is not the cause: Caddy 2.11.9 on the Pi answers 206 with correct bytes for the
+  3.13 GB bundle at offset 0, at 2 GiB and at the end, without `Content-Encoding`.
+- Cloudflare's documentation says a bypassed request forwards the client's `Range` to the
+  origin, so a "Bypass cache" rule for the large files should fix the first request
+  (**not yet tried**). It does not describe the first-request behaviour seen here.
+
 ### Martin 2.0.0 rejects gzip-compressed MLT PMTiles (found 2026-12-13)
 
 **Do not put a PMTiles archive with MLT tiles and gzip tile compression directly in
