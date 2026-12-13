@@ -1199,6 +1199,12 @@ URL) with the complete bundle: **3,130,937,083 B**, SHA-256
   test tiles equal to the bundle's on localhost, LAN and public HTTPS, empty cell 204, CORS
   for `https://hfu.github.io`.
 
+- **TileJSON stayed stale in one cache variant.** At 06:57 JST the public TileJSON still
+  answered `maxzoom` 11 (`cf-cache-status: HIT`) to requests **without** an `Origin` header,
+  and 14 to requests with `Origin: https://hfu.github.io`. Cloudflare keeps separate copies
+  by `Origin`, so after replacing a source, check both; a copy cached before the change can
+  live up to 4 hours. The check right after the switch sent `Origin` and missed this.
+
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
   port 3000).
