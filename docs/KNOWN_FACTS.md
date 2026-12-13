@@ -1065,6 +1065,8 @@ and their manifests are in `/home/stars/data`:
 - depot sends `cache-control: max-age=14400`. Replacing a bundle under the same name
   could mix old and new byte ranges in a client for up to 4 hours; a new file name per
   version avoids that. Overwriting needs the user's confirmation either way.
+  *Correction 2026-12-14:* new names per version are **not** the policy. The same name is
+  overwritten; see "Disk operation policy" in [CONTRIBUTING.md](../CONTRIBUTING.md).
 - **Added later on 2026-12-11: `equaltiles-hokkaido-face1`** (86,873,668 B, SHA-256
   `b1722d0a4d343e77fc42b37ffccbe406aaa8913aa4f1d2108d1b6608a4cc4b8c`, 48,655 tiles,
   order 11–14; an initial Hokkaido version covering parts of Sapporo, Soya and Etorofu).

@@ -40,6 +40,49 @@ pmtiles data above) and it's live. Reserve this for genuinely tiny files; anythi
 tiling should go through `config/martin.yaml` as a pmtiles source instead. First used for
 `dwg7/ferspas57`'s seven small GeoJSON files (2026-09-03, see Precedent below).
 
+## Disk operation policy for data files
+
+`/home/stars/data` shares one disk with the operating system, and a single source can be
+hundreds of GB. This policy (agreed 2026-12-14) applies to everyone who puts files there,
+including contributors with their own `scp` access.
+
+### Names and versions
+
+- **One file name per dataset. Update it by overwriting the same name.** Don't keep old
+  versions, dated copies or `-v2` names beside it: they waste disk, and stale caches have
+  rarely been a problem in practice (Cloudflare may serve old bytes for up to 4 hours).
+- **When consumers have to change how they read a dataset** (for example from `depot`
+  ranges to Martin tiles), switch them first while the file is unchanged, then overwrite it,
+  so that no second name is needed. Only if that is impossible may the new file sit beside
+  the old one under a different name; retire the old one once the switch is verified.
+- Overwriting or deleting a served file needs the user's explicit confirmation first.
+
+### Space
+
+- **Keep at least 400 GB free.** Check `df -h /home/stars/data` before copying.
+- **Ask the user before adding a file larger than 10 GB**, or one that would go below the
+  400 GB floor.
+
+### How to place a file
+
+1. Copy to a staging folder **outside** `/home/stars/data`, on the same filesystem (e.g.
+   `/home/stars/.<name>-stage`). Everything inside `data` is public through `depot`,
+   dot-files and half-copied files included.
+2. Check the size and SHA-256 on the host.
+3. Move it in: `mv -n` for a new name, `mv -f` to replace. **Never `rm` the served file
+   first** — the gap is cached as a 404 for up to 4 hours.
+4. Verify, then remove the staging folder.
+
+### Limits to check before placing
+
+- A PMTiles archive that browsers read directly from `depot` must stay **under about
+  500 MB**: above roughly 512 MiB `depot` ignores `Range` and sends the whole file. Serve
+  larger archives as tiles through Martin.
+- **No gzip-compressed MLT archives** in `data`: Martin 2.0.0 cannot read them and fails to
+  start while one is there.
+
+Measurements behind both limits are in [docs/KNOWN_FACTS.md](docs/KNOWN_FACTS.md).
+
 ## How to submit
 
 1. Open a PR against `hfu/stars` touching only the file(s) your fix actually needs.
