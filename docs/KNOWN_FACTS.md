@@ -1182,6 +1182,23 @@ restart happened and the existing sources stayed up.
 - To test a doubtful archive before placing it: run a second Martin for a few seconds under
   `timeout`, on `127.0.0.1:3999`, against a temporary folder holding a hard link to the file.
 
+### Complete Hokkaido bundle in place (2026-12-14 06:47 JST)
+
+`equaltiles-hokkaido-face1.mltv1.pmtiles` was overwritten (same name, same Martin source and
+URL) with the complete bundle: **3,130,937,083 B**, SHA-256
+`b8ed764e9c668972186af55dbdcf96e2e20c391ab69cdc0c0b780b44155f1228`, 954,952 tiles, orders
+2–14, MLT v1, uncompressed. Manifest SHA-256
+`a57a3ed04e857696b53577acc7d931d37d46e37b19c2002ccc640d8c6118a8d7`.
+
+- Read it **through Martin only**:
+  `https://stars.optgeo.org/equaltiles-hokkaido-face1.mltv1/{z}/{x}/{y}`. The file is also
+  visible on `depot`, where it is far above the range limit.
+- The bvmapet site (commit `e0657ca`) had stopped reading `depot` before the switch. The
+  17,748 tiles of orders 2–11 are identical to the old bundle's.
+- Martin reloaded it in place (tile cache invalidated, no restart). Checked: TileJSON 2–14,
+  test tiles equal to the bundle's on localhost, LAN and public HTTPS, empty cell 204, CORS
+  for `https://hfu.github.io`.
+
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
   port 3000).
