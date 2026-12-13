@@ -1125,8 +1125,10 @@ are not ignored on every read. Measured on files of 783 MB to 13.7 GB:
   earlier tests sent only one request per file, all from offset 0.
 - How long Cloudflare remembers that a file is uncacheable is not measured, nor whether it
   is per data centre. It had lapsed after two days.
-- An aborted first request seems to keep pulling the whole file from the Pi (a single
-  11 MB/s transfer of several GB was seen right after the probes; inferred from timing).
+- An aborted first request keeps pulling the whole file from the Pi: after the probes one
+  connection from Caddy to cloudflared carried 3.16 GB at about 11 MB/s, ending 06:43 JST,
+  which matches `bvmap-koicha-hokkaido.pmtiles` (3,153,480,332 B) although the client had
+  stopped at once.
 - The origin is not the cause: Caddy 2.11.9 on the Pi answers 206 with correct bytes for the
   3.13 GB bundle at offset 0, at 2 GiB and at the end, without `Content-Encoding`.
 - Cloudflare's documentation says a bypassed request forwards the client's `Range` to the
