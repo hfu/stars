@@ -1205,6 +1205,22 @@ URL) with the complete bundle: **3,130,937,083 B**, SHA-256
   by `Origin`, so after replacing a source, check both; a copy cached before the change can
   live up to 4 hours. The check right after the switch sent `Origin` and missed this.
 
+### OS update and reboot (2026-12-14)
+
+`apt full-upgrade` (56 upgraded, 8 new) and a reboot about 07:15 JST: kernel 6.18.60 →
+6.18.65, libc6/openssl updated, `cloudflared` 2026.11.2 → 2026.12.0; Caddy 2.11.9 was already
+the latest. All services came back. A bootloader (EEPROM) update, 30 Oct → 17 Nov 2026, is
+offered but **not applied**. `unattended-upgrades` is not installed.
+
+- **Martin failed once at boot and was restarted by systemd.** It started at 07:15:30, the
+  network was up at 07:15:37, and the 10 remote (`https://`) PMTiles sources could not be
+  read. Martin 2.0.0's default `on_invalid: abort` then stops the whole server, local
+  sources included. The retry 5 s later succeeded. So an unreachable remote source at
+  startup can keep all tiles down.
+- Tested on a second instance: with one local and one unreachable source, `on_invalid:
+  abort` does not serve at all and `on_invalid: warn` serves the local one. Production has
+  not been changed.
+
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
   port 3000).
