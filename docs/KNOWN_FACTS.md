@@ -1218,8 +1218,13 @@ offered but **not applied**. `unattended-upgrades` is not installed.
   sources included. The retry 5 s later succeeded. So an unreachable remote source at
   startup can keep all tiles down.
 - Tested on a second instance: with one local and one unreachable source, `on_invalid:
-  abort` does not serve at all and `on_invalid: warn` serves the local one. Production has
-  not been changed.
+  abort` does not serve at all and `on_invalid: warn` serves the local one.
+- **Fixed 2026-12-14 07:21 JST** (with the user's approval): `on_invalid: warn` in
+  `config.yaml`, and `ExecStartPre=-/usr/bin/nm-online -q -t 60` in the user unit
+  `~/.config/systemd/user/martin.service`; Martin restarted, healthy 3 s later with 58
+  sources. With `warn`, a remote source that cannot be read at startup is missing until the
+  next restart, so check the catalog count after one. The network wait has not been
+  exercised by a reboot yet.
 
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to

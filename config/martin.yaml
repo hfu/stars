@@ -57,3 +57,4 @@ styles:
     - /home/stars/styles
 
 cache_control: "public, max-age=14400"  # Martin 2.x would otherwise send max-age=0 on PMTiles tiles
+on_invalid: warn  # start even if a remote source is unreachable (default aborts the whole server)
