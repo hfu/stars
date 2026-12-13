@@ -1138,6 +1138,29 @@ Seen with `equaltiles-hokkaido-face1.mltv1.pmtiles` (359,584,816 B): it was in t
 directory from 08:22:14 to about 08:22:54 JST on 2026-12-13, then moved out again. No
 restart happened and the existing sources stayed up.
 
+### EqualTiles `hokkaido` MLT v1 bundle (added 2026-12-13)
+
+| File in `/home/stars/data` | Bytes | SHA-256 |
+|---|---|---|
+| `equaltiles-hokkaido-face1.mltv1.pmtiles` | 439,083,550 | `e507420e65fb64040668744e2778f7fc8cfd29d8abefd8bb0857e0115f316aee` |
+| `equaltiles-hokkaido-face1.mltv1.manifest.json` | 2,967 | `888dfe6620cef75228ef42d768b5ea4aec2e67832a11c77ae57e2b7a591b68ab` |
+
+- Baked by Codex in bvmapet: MLT v1, HEALPix face 1, orders 2–11, 17,748 tiles, the whole
+  Hokkaido extent, **uncompressed tiles** (see the gzip note above).
+- URLs: `https://depot.optgeo.org/equaltiles-hokkaido-face1.mltv1.pmtiles` (and
+  `.manifest.json`); Martin source `equaltiles-hokkaido-face1.mltv1` (catalog 57 → 58, no
+  restart).
+- Updates to this bundle keep the same file name (the user's handoff instruction,
+  2026-12-13).
+- The MVT `equaltiles-hokkaido-face1.pmtiles` stays; it holds orders 12–14 for the partial
+  areas, which the MLT bundle does not have.
+- Checked after placement: public `HEAD`/`GET` ranges 206 with total 439083550, bytes equal
+  to the local file (start, middle, end); full download SHA-256 matches; OPTIONS 204; a real
+  `fetch` from an `https://hfu.github.io` page reads `Content-Range` and `ETag`; Martin tile
+  `11/1215/859` equals the bundle's tile.
+- To test a doubtful archive before placing it: run a second Martin for a few seconds under
+  `timeout`, on `127.0.0.1:3999`, against a temporary folder holding a hard link to the file.
+
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
   port 3000).
