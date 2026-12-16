@@ -101,10 +101,19 @@ cat /sys/fs/ext4/sda2/errors_count; journalctl -k -b | grep -ciE 'i/o error|usb.
 ```
 
 ```bash
-sudo smartctl -d sat -a /dev/sda
+sudo smartctl -d sntasmedia -x /dev/sda
 ```
 
-(`smartctl` needs the `smartmontools` package.)
+(`-d sat` does not work with this USB bridge. `smartd` is deliberately disabled.) Look at
+overall health, critical warning, media and data integrity errors, available spare and
+percentage used. Do not run self-tests or write tests on this disk in production.
+
+To check that a file reads back correctly, compare against a recorded hash, bypassing the
+page cache:
+
+```bash
+dd if=/home/stars/data/<file> iflag=direct bs=4M status=none | sha256sum
+```
 
 ### 0.6 Data files, styles and config
 

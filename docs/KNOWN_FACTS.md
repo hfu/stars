@@ -26,6 +26,7 @@ text is kept as history. Re-check anything that matters before acting on it.
 | Martin | 2.0.0, user unit, `on_invalid: warn`; 56 tile sources, 11 styles, 4 sprites |
 | depot | Caddy 2.11.9, `file_server` over `/home/stars/data` |
 | cloudflared | 2026.12.1, system unit, tunnel shared with depot and SSH |
+| SSD health | SMART `PASSED`, 0 media errors, 16% used (2026-12-17); read with `-d sntasmedia` |
 | Data directory | 44 `.pmtiles`; `plateau-mago-implicit/` subfolder served by depot only |
 | Journal | volatile (lost at every reboot) |
 | Updates | apt lists refresh daily; installing is a user-attended step |
@@ -1284,6 +1285,29 @@ answered 530.
 `IDENTIFY DEVICE` through SAT, so `smartctl -d sat` fails and `smartd` exits at start,
 leaving the system `degraded` until the service is disabled. Do not try vendor-specific
 `-d snt…` types on this disk: it is the boot disk.
+
+*Correction, same day:* `sudo smartctl -d sntasmedia -x /dev/sda` **works** and is
+read-only. It was tried after another unit of the same model (USB `1058:266e`) had been
+read that way; `smartd` is now disabled and the system is `running` again.
+
+### SSD health (2026-12-17 07:29 JST)
+
+Prompted by a report, relayed from a sister session, that another unit of the same model
+went SMART "Failing" and returned different content on each read without I/O errors.
+
+- The drive inside is a `WDC SN350QE 2TB` NVMe SSD behind an ASMedia-compatible bridge.
+- Overall health `PASSED`; critical warning `0x00`; media and data integrity errors 0;
+  error log entries 0; available spare 100% (threshold 10%).
+- Percentage used 16%; 45.0 TB written, 38.1 TB read; 46 °C; 3,682 power-on hours; 25
+  unsafe shutdowns; 96,275 power cycles (high for the hours; the meaning is not
+  established).
+- The retail WD Green SN350 2TB (QLC) is rated at 100 TBW. Whether that rating applies to
+  this `SN350QE` variant is not established.
+- The filesystem records only about 6.4 TB written, against the drive's 45 TB; the
+  difference is unexplained.
+- Read-back check the same day: four files with recorded SHA-256 (about 28 GB, read with
+  `O_DIRECT`) all matched. This covers a small part of the 560 GB in use.
+- Re-check now and then; nothing monitors SMART automatically.
 
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
