@@ -25,7 +25,7 @@ text is kept as history. Re-check anything that matters before acting on it.
 | Disk | one USB SSD (WD Elements SE, UAS) for OS and data; 560 GB of 1.8 TB used |
 | Martin | 2.0.0, user unit, `on_invalid: warn`; 56 tile sources, 11 styles, 4 sprites |
 | depot | Caddy 2.11.9, `file_server` over `/home/stars/data` |
-| cloudflared | 2026.12.0, system unit, tunnel shared with depot and SSH |
+| cloudflared | 2026.12.1, system unit, tunnel shared with depot and SSH |
 | Data directory | 44 `.pmtiles`; `plateau-mago-implicit/` subfolder served by depot only |
 | Journal | volatile (lost at every reboot) |
 | Updates | apt lists refresh daily; installing is a user-attended step |
@@ -822,7 +822,7 @@ Units, config, styles and monitoring scripts on the host were identical to this 
     mechanism — **not confirmed**; `cf-cache-status` was `BYPASS` throughout. Practical
     consequence for any browser client: **treat a `200` answer to a ranged request as a
     failure and abort**, or the visitor starts pulling 7.4 GB.
-- *(Later upgrades: 2026.12.0 as of 2026-12-14.)* Installed version **2026.8.2** (upgraded from 2026.6.0 via Cloudflare's official apt
+- *(Later upgrades: 2026.12.0 as of 2026-12-14, 2026.12.1 as of 2026-12-17.)* Installed version **2026.8.2** (upgraded from 2026.6.0 via Cloudflare's official apt
   repository — `/etc/apt/sources.list.d/cloudflared.list`,
   `sudo apt-get install --only-upgrade cloudflared`), confirmed live via `cloudflared
   --version` and a successful `systemctl restart cloudflared.service` (tunnel
@@ -1273,6 +1273,17 @@ offered but **not applied**. `unattended-upgrades` is not installed.
   is outside the affected range of the four published Martin advisories checked.
 - **Assets:** 18 of 20 pins match upstream; `dwg7/bvmap` has moved for the
   `bvmap-nightsky` sprite (reporting only, not followed).
+
+**Update 2026-12-17 05:53–05:56 JST** (run by the user): the pending packages were
+installed (NetworkManager 1.52.1-1+rpt5, `login.defs`, `passwd`, `cloudflared`
+2026.12.1); nothing is left to upgrade and no reboot is required. NetworkManager kept the
+same address. Restarting `cloudflared` took about 30 s, during which the public hostname
+answered 530.
+
+`smartmontools` was installed, but the USB bridge of this SSD does not answer ATA
+`IDENTIFY DEVICE` through SAT, so `smartctl -d sat` fails and `smartd` exits at start,
+leaving the system `degraded` until the service is disabled. Do not try vendor-specific
+`-d snt…` types on this disk: it is the boot disk.
 
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
