@@ -19,9 +19,9 @@ back here.
 
 - **Never stop Martin with a bare `kill`/`pkill` on its PID.** It's supervised by a
   **user-level** systemd unit (`systemctl --user status/start/stop/restart martin`, unit
-  at `/home/stars/.config/systemd/user/martin.service`) — not a system-level
-  `martin.service` (that doesn't exist; this repo's `systemd/martin.service` is target
-  design, not installed). A bare kill exits cleanly (status 0), which systemd logs as an
+  at `/home/stars/.config/systemd/user/martin.service`, mirrored in
+  `systemd/martin.service`) — not a system-level `martin.service` (that doesn't exist;
+  `systemd/target/martin.service` is target design, not installed). A bare kill exits cleanly (status 0), which systemd logs as an
   intentional stop and does **not** auto-restart (`Restart=on-failure` doesn't fire on a
   clean exit) — this has happened twice already. Always use
   `systemctl --user restart martin`, even just to pick up a config change.
@@ -170,9 +170,18 @@ Applies to both gatekeeper roles above.
 
 ## Current confirmed production state
 
+The short, dated summary is "Current state at a glance" in
+[docs/KNOWN_FACTS.md](docs/KNOWN_FACTS.md). `systemd/` mirrors the units on the host
+(target-design ones are in `systemd/target/`), and `config/`, `styles/` and the host scripts in
+`monitoring/` mirror their installed copies. `config.yaml` has `on_invalid: warn`, so
+after a restart or reboot check the catalog count: a remote source that could not be read
+is silently missing.
+
 - No `/opt/stars` checkout anywhere; this repo has never been deployed there. GitHub
   `origin` has README.md, docs/, systemd/, .github/, .gitignore, `styles/`,
-  `config/martin.yaml`, and CONTRIBUTING.md all pushed to `main`.
+  `config/martin.yaml`, and CONTRIBUTING.md (among others) all pushed to `main`.
+- Also on the host: Caddy (`depot.optgeo.org`, `config/Caddyfile`) serving
+  `/home/stars/data`.
 - Martin **v2.0.0** since 2026-12-06 11:32 JST (1.10.1 → 1.14.0 → 2.0.0, each via the
   official prebuilt `martin-aarch64-unknown-linux-gnu` release binary — a raw binary at
   `/home/stars/.local/bin/martin`, not package-managed; the 1.14.0 rollback copy was

@@ -1,21 +1,14 @@
 [Unit]
-Description=Cloudflared named tunnel for stars
-Documentation=https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
-After=network-online.target martin.service
-Wants=network-online.target martin.service
+Description=cloudflared
+After=network-online.target
+Wants=network-online.target
 
 [Service]
-Type=simple
-User=stars
-Group=stars
-WorkingDirectory=/opt/stars
-ExecStart=/usr/bin/cloudflared --config /opt/stars/config/cloudflared/config.yaml tunnel run
+TimeoutStartSec=15
+Type=notify
+ExecStart=/usr/bin/cloudflared --no-autoupdate --config /etc/cloudflared/config.yml tunnel run
 Restart=on-failure
-RestartSec=5
-NoNewPrivileges=true
-ProtectSystem=full
-ProtectHome=true
-PrivateTmp=true
+RestartSec=5s
 
 [Install]
 WantedBy=multi-user.target

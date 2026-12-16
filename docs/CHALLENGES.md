@@ -1,5 +1,8 @@
 # Challenges To Tackle
 
+> **Status note (2026-12-17):** written for the target design. Production's actual state
+> is in [KNOWN_FACTS.md](KNOWN_FACTS.md) Section A.
+
 ## 1. Build Provenance and Compatibility
 Challenge:
 - Keep Martin experimental COG builds reproducible on latest Raspberry Pi OS.

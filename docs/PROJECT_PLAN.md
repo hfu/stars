@@ -8,6 +8,12 @@
 > Section B for what remains to be done to make this plan true. Milestone statuses below
 > are corrected accordingly.
 
+> **Correction (2026-12-17):** the note above and the milestone text below predate what
+> is now known. Martin runs under a **user-level** systemd unit with linger, starts at boot
+> (seen across several reboots) and restarts on failure. The `/opt/stars` + system-user
+> design of M3 and M4 is still not what runs. See
+> [KNOWN_FACTS.md](KNOWN_FACTS.md) "Current state at a glance".
+
 ## 1. Purpose
 Build a practical production edition of x-24b focused on decentralized geospatial delivery with Martin.
 

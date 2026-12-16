@@ -1,22 +1,15 @@
 [Unit]
-Description=Martin tile server for stars
-Documentation=https://maplibre.org/martin/
-After=network-online.target
-Wants=network-online.target
+Description=Martin Tile Server
+After=network.target
 
 [Service]
 Type=simple
-User=stars
-Group=stars
-WorkingDirectory=/opt/stars
-ExecStart=/usr/local/bin/martin --config /opt/stars/config/martin.yaml
+# Wait for the network: remote PMTiles sources are read at startup.
+ExecStartPre=-/usr/bin/nm-online -q -t 60
+ExecStart=%h/.local/bin/martin --webui enable-for-all --config /home/stars/.config/martin/config.yaml
 Restart=on-failure
 RestartSec=5
-NoNewPrivileges=true
-ProtectSystem=full
-ProtectHome=true
-PrivateTmp=true
-LimitNOFILE=65535
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
+

@@ -8,6 +8,9 @@
 > all. This document remains a target-design reference for when that build is undertaken.
 > See [KNOWN_FACTS.md](KNOWN_FACTS.md) Section A.
 
+> **Update (2026-12-17):** production runs Martin 2.0.0. Whether 2.x changed COG support
+> has not been checked.
+
 ## 1. Source of findings
 This note is based on practical findings shared in UNopenGIS issue 893.
 

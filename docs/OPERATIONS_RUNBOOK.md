@@ -24,6 +24,93 @@ This document covers day-2 operations for the stars geospatial tile server: heal
 > only once production has actually been migrated to the system-level design this repo
 > documents.
 
+## 0. Production quick reference (2026-12-17)
+
+These are the commands for the host as it runs today. Sections 1 and later describe the
+target design. The hard rules in [CLAUDE.md](../CLAUDE.md) apply: confirm before anything
+that changes production, and never `kill` Martin.
+
+Access: `ssh spacex.optgeo.org` (through the tunnel) or `ssh stars@stars.local` (LAN).
+`sudo` asks for a password, so those steps are typed by a person.
+
+### 0.1 Health
+
+```bash
+systemctl is-system-running; systemctl --failed; systemctl --user --failed
+```
+
+```bash
+systemctl --user status martin; systemctl status caddy cloudflared
+```
+
+```bash
+curl -s localhost:3000/health; curl -s localhost:3000/catalog | jq '.tiles|length'
+```
+
+```bash
+df -h /home/stars/data; vcgencmd measure_temp; vcgencmd get_throttled
+```
+
+Public checks need a cache-busting query (`?cb=$(date +%s)`); Cloudflare keeps separate
+copies with and without an `Origin` header.
+
+### 0.2 Logs
+
+The journal is volatile and holds only the current boot.
+
+```bash
+journalctl _SYSTEMD_USER_UNIT=martin.service -b
+```
+
+```bash
+journalctl -u cloudflared -u caddy -b
+```
+
+### 0.3 Restart and reboot
+
+```bash
+systemctl --user restart martin
+```
+
+`cloudflared` also carries depot and SSH; restart it only from the LAN or inside `tmux`.
+After a restart or reboot, compare the catalog count with "Current state at a glance" in
+[KNOWN_FACTS.md](KNOWN_FACTS.md): with `on_invalid: warn`, an unreachable remote source
+is silently missing until the next restart.
+
+### 0.4 OS update
+
+apt lists refresh daily; installing is manual. Run it in `tmux` so that a network or
+tunnel restart does not end it:
+
+```bash
+ssh -t spacex.optgeo.org 'tmux new -A -s osup "sudo apt-get update && sudo apt-get full-upgrade; exec bash"'
+```
+
+`cloudflared.service` is not restarted by the package upgrade. After it is upgraded:
+
+```bash
+sudo systemctl restart cloudflared
+```
+
+A new kernel or libc takes effect at the next reboot (`ls /var/run/reboot-required`).
+
+### 0.5 SSD
+
+```bash
+cat /sys/fs/ext4/sda2/errors_count; journalctl -k -b | grep -ciE 'i/o error|usb.*reset|under-?voltage'
+```
+
+```bash
+sudo smartctl -d sat -a /dev/sda
+```
+
+(`smartctl` needs the `smartmontools` package.)
+
+### 0.6 Data files, styles and config
+
+Follow the disk operation policy in [CONTRIBUTING.md](../CONTRIBUTING.md) for data files,
+and the deploy sequences in [CLAUDE.md](../CLAUDE.md) for styles and `config.yaml`.
+
 ## 1. Health Checks (Daily/Weekly)
 
 ### 1.1 Quick Status Check

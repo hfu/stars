@@ -13,14 +13,14 @@
 > [KNOWN_FACTS.md](KNOWN_FACTS.md) Section A.
 
 ## 1. Service files in this repository
-- systemd/martin.service
-- systemd/cloudflared.service
+- systemd/target/martin.service
+- systemd/target/cloudflared.service
 
 ## 2. Install service files
 
 ```bash
-sudo cp /opt/stars/systemd/martin.service /etc/systemd/system/martin.service
-sudo cp /opt/stars/systemd/cloudflared.service /etc/systemd/system/cloudflared.service
+sudo cp /opt/stars/systemd/target/martin.service /etc/systemd/system/martin.service
+sudo cp /opt/stars/systemd/target/cloudflared.service /etc/systemd/system/cloudflared.service
 sudo systemctl daemon-reload
 ```
 
@@ -115,9 +115,9 @@ curl https://stars.optgeo.org/catalog
 ```
 
 ### 8.5 Boot-to-ready success criteria
-- [x] martin.service is active and listening on 127.0.0.1:3000
-- [x] cloudflared.service is active and connected
-- [x] Local curl works: http://localhost:3000/catalog
-- [x] Remote curl works: https://stars.optgeo.org/catalog
-- [x] No restart loops in journalctl
-- [x] Both services show Restart Count: 0
+- [ ] martin.service is active and listening on 127.0.0.1:3000
+- [ ] cloudflared.service is active and connected
+- [ ] Local curl works: http://localhost:3000/catalog
+- [ ] Remote curl works: https://stars.optgeo.org/catalog
+- [ ] No restart loops in journalctl
+- [ ] Both services show Restart Count: 0

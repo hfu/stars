@@ -25,9 +25,11 @@ production's live files.
   to hundreds of GB). If your fix needs a new or changed data file, say so in an issue or
   when reaching out to the gatekeeper session directly — the file transfer happens
   out-of-band (rsync/scp), separate from the config change that references it.
-- **Fonts/sprites.** As of 2026-08-30, `stars` doesn't self-host any — every style
-  references third-party glyph/sprite URLs (GSI, OSM Japan). A font/sprite *reference*
-  change is just a URL edit inside a `styles/*.json` file, already covered above.
+- **Font and sprite files on the host.** `stars` serves its own glyphs and sprites
+  (`https://stars.optgeo.org/font/…`, `/sprite/<id>`). Changing which ones a style refers
+  to is an ordinary `styles/*.json` edit. Adding or updating a font or sprite goes through
+  the pinned records in [assets/](assets/README.md) and needs a transfer to the host and a
+  Martin restart, so talk to the gatekeeper session.
 
 ## Static files (no PR, no Martin involvement at all)
 
@@ -110,6 +112,9 @@ Martin if the change was to `config/martin.yaml` → delete the backup. You'll g
 back once it's live.
 
 ## Precedent
+
+Notable early pull requests. The later ones are in the
+[merged pull request list](https://github.com/hfu/stars/pulls?q=is%3Apr+is%3Amerged).
 
 - [PR #1](https://github.com/hfu/stars/pull/1) — VBM label text-size and onsen icon-size
   fixes (`styles/vbm.json`), the first exercised instance of this workflow.

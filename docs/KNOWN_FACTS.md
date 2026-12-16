@@ -13,6 +13,26 @@ a change to that ongoing convention.
 
 ## A. Confirmed Facts About Current Production
 
+### Current state at a glance (checked 2026-12-17)
+
+Where a statement further down disagrees with this table, the table is newer; the older
+text is kept as history. Re-check anything that matters before acting on it.
+
+| Item | State |
+|---|---|
+| Host | Raspberry Pi 4B 8 GB, Debian 13 (Raspberry Pi OS), kernel 6.18.65 |
+| Network | eth0 1000 Mb/s, LAN `stars.local` = 192.168.50.244 |
+| Disk | one USB SSD (WD Elements SE, UAS) for OS and data; 560 GB of 1.8 TB used |
+| Martin | 2.0.0, user unit, `on_invalid: warn`; 56 tile sources, 11 styles, 4 sprites |
+| depot | Caddy 2.11.9, `file_server` over `/home/stars/data` |
+| cloudflared | 2026.12.0, system unit, tunnel shared with depot and SSH |
+| Data directory | 44 `.pmtiles`; `plateau-mago-implicit/` subfolder served by depot only |
+| Journal | volatile (lost at every reboot) |
+| Updates | apt lists refresh daily; installing is a user-attended step |
+
+Units, config, styles and monitoring scripts on the host were identical to this repo on
+2026-12-17 (see [systemd/README.md](../systemd/README.md)).
+
 ### Host and access
 - Public hostname `stars.optgeo.org` and the SSH-reachable host `spacex.optgeo.org` are
   the same physical machine.
@@ -802,7 +822,7 @@ a change to that ongoing convention.
     mechanism — **not confirmed**; `cf-cache-status` was `BYPASS` throughout. Practical
     consequence for any browser client: **treat a `200` answer to a ranged request as a
     failure and abort**, or the visitor starts pulling 7.4 GB.
-- Installed version **2026.8.2** (upgraded from 2026.6.0 via Cloudflare's official apt
+- *(Later upgrades: 2026.12.0 as of 2026-12-14.)* Installed version **2026.8.2** (upgraded from 2026.6.0 via Cloudflare's official apt
   repository — `/etc/apt/sources.list.d/cloudflared.list`,
   `sudo apt-get install --only-upgrade cloudflared`), confirmed live via `cloudflared
   --version` and a successful `systemctl restart cloudflared.service` (tunnel
@@ -1075,6 +1095,13 @@ and their manifests are in `/home/stars/data`:
   and checks as above (three tiles compared through Martin); `/catalog` 56 → 57, no
   restart.
 
+**Deleted 2026-12-17 05:39 JST (the user's decision):** `equaltiles-hokkaido-face1`
+(the MVT bundle) and `equaltiles-sapporo-face1`, `.pmtiles` and `.manifest.json` each.
+The published bvmapet site (commit `081d77c`) refers only to
+`equaltiles-hokkaido-face1.mltv1` and `equaltiles-syowa-face8`, which stay. Martin removed
+both sources by itself (catalog 58 → 56), no restart. The statements in the sections below
+that these two bundles stay or are served are history.
+
 ### depot ignores `Range` on large files (found 2026-12-12)
 
 Measured with `HEAD` plus a `Range: bytes=0-…` header on `depot.optgeo.org`, one file per
@@ -1225,6 +1252,27 @@ offered but **not applied**. `unattended-upgrades` is not installed.
   sources. With `warn`, a remote source that cannot be read at startup is missing until the
   next restart, so check the catalog count after one. The network wait has not been
   exercised by a reboot yet.
+
+### Maintenance review (2026-12-17)
+
+- **Services:** `systemctl is-system-running` = `running`, no failed units (system or
+  user); Martin `NRestarts=0` since 2026-12-14 07:21. Since then Martin logged no WARN and
+  five failed requests, all for a font `Noto Sans Bold` that stars does not host and no
+  style in this repo asks for. The `ERR` lines in cloudflared's journal were requests canceled
+  by the remote side.
+- **References:** all 25 local paths and 10 remote sources in `config.yaml` exist; every
+  stars source, font and sprite named by the 11 styles is in the catalog.
+- **SSD:** ext4 `errors_count` 0; no kernel I/O error, USB reset or under-voltage since
+  boot; about 6.4 TB written over the filesystem's life; TRIM works and `fstrim.timer` is
+  enabled; USB 3 with `uas`. SMART has **not** been read (`smartmontools` is not
+  installed).
+- **Heat:** 54 °C at idle, `get_throttled` = `0x0`.
+- **Updates:** three NetworkManager packages pending, `cloudflared` 2026.12.1 released
+  upstream the same day, Caddy current, Martin 2.1.0 released upstream (its notes show
+  renderer, `.pmtiles` tooling and dependency changes, and no security fix). Martin 2.0.0
+  is outside the affected range of the four published Martin advisories checked.
+- **Assets:** 18 of 20 pins match upstream; `dwg7/bvmap` has moved for the
+  `bvmap-nightsky` sprite (reporting only, not followed).
 
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
