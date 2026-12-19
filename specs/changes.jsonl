@@ -46,3 +46,4 @@
 {"ts":"2026-12-13T19:02:24Z","changes":[{"kind":"dataset_added","id":"equaltiles-hokkaido-face1.mltv1"},{"kind":"file_added","id":"equaltiles-hokkaido-face1.mltv1","size":439083550}]}
 {"ts":"2026-12-14T19:02:22Z","changes":[{"kind":"dataset_changed","id":"equaltiles-hokkaido-face1.mltv1","fields":["description","layer_count","layer_ids","maxzoom"]}]}
 {"ts":"2026-12-17T19:02:26Z","changes":[{"kind":"dataset_removed","id":"equaltiles-hokkaido-face1"},{"kind":"dataset_removed","id":"equaltiles-sapporo-face1"},{"kind":"dataset_changed","id":"dorayaki-nagasaki","fields":["bounds","name"]},{"kind":"file_removed","id":"equaltiles-hokkaido-face1","size":86873668},{"kind":"file_removed","id":"equaltiles-sapporo-face1","size":13942498}]}
+{"ts":"2026-12-19T19:02:33Z","changes":[{"kind":"dataset_changed","id":"openstreetmap_jp_planet","fields":["planetiler:osm:osmosisreplicationtime"]}]}
