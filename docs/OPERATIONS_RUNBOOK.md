@@ -30,7 +30,9 @@ These are the commands for the host as it runs today. Sections 1 and later descr
 target design. The hard rules in [CLAUDE.md](../CLAUDE.md) apply: confirm before anything
 that changes production, and never `kill` Martin.
 
-Access: `ssh spacex.optgeo.org` (through the tunnel) or `ssh stars@stars.local` (LAN).
+Access: `ssh spacex.optgeo.org` (through the tunnel; it needs a Cloudflare Access login in
+a browser that expires, and the login URL contains a token, so keep it out of logs) or
+`ssh stars@stars.local` (LAN, no login).
 `sudo` asks for a password, so those steps are typed by a person.
 
 ### 0.1 Health

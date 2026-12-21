@@ -13,7 +13,7 @@ a change to that ongoing convention.
 
 ## A. Confirmed Facts About Current Production
 
-### Current state at a glance (checked 2026-12-17)
+### Current state at a glance (checked 2026-12-22)
 
 Where a statement further down disagrees with this table, the table is newer; the older
 text is kept as history. Re-check anything that matters before acting on it.
@@ -22,14 +22,14 @@ text is kept as history. Re-check anything that matters before acting on it.
 |---|---|
 | Host | Raspberry Pi 4B 8 GB, Debian 13 (Raspberry Pi OS), kernel 6.18.65 |
 | Network | eth0 1000 Mb/s, LAN `stars.local` = 192.168.50.244 |
-| Disk | one USB SSD (WD Elements SE, UAS) for OS and data; 560 GB of 1.8 TB used |
-| Martin | 2.0.0, user unit, `on_invalid: warn`; 56 tile sources, 11 styles, 4 sprites |
+| Disk | one USB SSD (WD Elements SE, UAS) for OS and data; 597 GB of 1.8 TB used (34%) |
+| Martin | 2.0.0, user unit, `on_invalid: warn`; 56 tile sources, 11 styles, 4 sprites; last (re)start 2026-12-19 10:09 JST |
 | depot | Caddy 2.11.9, `file_server` over `/home/stars/data` |
 | cloudflared | 2026.12.1, system unit, tunnel shared with depot and SSH |
 | SSD health | SMART `PASSED`, 0 media errors, 16% used (2026-12-17); read with `-d sntasmedia` |
 | Data directory | 44 `.pmtiles`; `plateau-mago-implicit/` subfolder served by depot only |
 | Journal | volatile (lost at every reboot) |
-| Updates | apt lists refresh daily; installing is a user-attended step |
+| Updates | apt lists refresh daily; installing is a user-attended step; 5 pending on 2026-12-22 (`cloudflared` 2026.12.2, `bluez`, `libbluetooth3`, `libtalloc2`, `libwbclient0`) |
 
 Units, config, styles and monitoring scripts on the host were identical to this repo on
 2026-12-17 (see [systemd/README.md](../systemd/README.md)).
@@ -1308,6 +1308,34 @@ went SMART "Failing" and returned different content on each read without I/O err
 - Read-back check the same day: four files with recorded SHA-256 (about 28 GB, read with
   `O_DIRECT`) all matched. This covers a small part of the 560 GB in use.
 - Re-check now and then; nothing monitors SMART automatically.
+
+### Status check (2026-12-22)
+
+Everything answered: public `/health`, `/catalog` (56 sources, 11 styles, 4 sprites, 12 fonts)
+and depot `host-status.json` all `200`; the host is `running` after 8 days of uptime
+with no failed unit, 52 °C, `throttled=0x0`, ext4 and I/O errors 0, `net_tx_errors` 0.
+The dashboard's telemetry and the daily specs run (now on `actions/checkout@v7`) are
+current, with no style drift and 18 of 20 pins matching.
+
+- **Martin restart 2026-12-19 10:09 JST was `remote-watch`**: OSM Japan's `planet.pmtiles`
+  changed (`Last-Modified` 2026-12-19 00:50:16 GMT), seen at 09:53 and confirmed at 10:09;
+  Martin was healthy 13 s later (`NRestarts` 0). The Overture sources failed their `HEAD`
+  at 09:53 and were skipped, as designed.
+- **`dorayaki-nagasaki.pmtiles` was replaced 2026-12-17 21:37 JST**, 66.6 GB → 106.4 GB
+  (same name, registered source unchanged). Placed by its owner's side; not checksummed
+  here. It is the only data file that changed after the maintenance review; free space is
+  still far above the 400 GB floor (1.16 TB).
+- **Martin logged two lines since 2026-12-17**: an ERROR for a `bvmap-koicha` request at
+  zoom 2 (the source starts at zoom 3) and a WARN for a request to `/styles/positron.js`
+  (the correct path is `/style/<id>`). Both are client requests, not faults.
+- **`ssh spacex.optgeo.org` asked for a new Cloudflare Access login** (the earlier session
+  had expired) and timed out without it; the LAN path `ssh stars@stars.local` works
+  without it. Do not paste the login URL anywhere: it carries a token.
+- The sister session that suggested the SMART check reported, for a healthy unit of the
+  same model with the same firmware, 17.8 TB written, 8% used, 14,813 power cycles in
+  12,362 h (not verified here). This host's 96,275 power cycles in 3,682 h stands out; a
+  second reading (`Power Cycles`, needs `sudo`) would show whether it is still growing.
+  Not done yet.
 
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
