@@ -13,7 +13,7 @@ a change to that ongoing convention.
 
 ## A. Confirmed Facts About Current Production
 
-### Current state at a glance (checked 2026-12-22)
+### Current state at a glance (checked 2026-12-24)
 
 Where a statement further down disagrees with this table, the table is newer; the older
 text is kept as history. Re-check anything that matters before acting on it.
@@ -22,12 +22,12 @@ text is kept as history. Re-check anything that matters before acting on it.
 |---|---|
 | Host | Raspberry Pi 4B 8 GB, Debian 13 (Raspberry Pi OS), kernel 6.18.65 |
 | Network | eth0 1000 Mb/s, LAN `stars.local` = 192.168.50.244 |
-| Disk | one USB SSD (WD Elements SE, UAS) for OS and data; 597 GB of 1.8 TB used (34%) |
-| Martin | 2.0.0, user unit, `on_invalid: warn`; 56 tile sources, 11 styles, 4 sprites; last (re)start 2026-12-19 10:09 JST |
+| Disk | one USB SSD (WD Elements SE, UAS) for OS and data; 579 GB of 1.8 TB used (33%) |
+| Martin | 2.0.0, user unit, `on_invalid: warn`; 53 tile sources, 11 styles, 4 sprites; last (re)start 2026-12-19 10:09 JST |
 | depot | Caddy 2.11.9, `file_server` over `/home/stars/data` |
 | cloudflared | 2026.12.1, system unit, tunnel shared with depot and SSH |
 | SSD health | SMART `PASSED`, 0 media errors, 16% used (2026-12-17); read with `-d sntasmedia` |
-| Data directory | 44 `.pmtiles`; `plateau-mago-implicit/` subfolder served by depot only |
+| Data directory | 41 `.pmtiles`; `plateau-mago-implicit/` subfolder served by depot only |
 | Journal | volatile (lost at every reboot) |
 | Updates | apt lists refresh daily; installing is a user-attended step; 5 pending on 2026-12-22 (`cloudflared` 2026.12.2, `bluez`, `libbluetooth3`, `libtalloc2`, `libwbclient0`) |
 
@@ -1336,6 +1336,22 @@ current, with no style drift and 18 of 20 pins matching.
   12,362 h (not verified here). This host's 96,275 power cycles in 3,682 h stands out; a
   second reading (`Power Cycles`, needs `sudo`) would show whether it is still growing.
   Not done yet.
+
+### Cleanup (2026-12-24 06:27 JST, approved by the user)
+
+- **Deleted** `bvmap-koicha-hokkaido.pmtiles` (3.15 GB) and `bvmap-koicha-tokyo.pmtiles`
+  (6 MB), the two files kept for the transition to the nationwide `bvmap-koicha`. No style
+  or config referred to them. Martin removed both sources by itself; no restart. No copy
+  was kept by this session.
+- **Deleted** the leftovers of building Martin on the host: `~/martin` (upstream clone,
+  clean, nothing unpushed), `~/.cargo` and `~/.rustup`. Production runs the release
+  binary, so nothing depended on them. The `cargo/env` line in `~/.bashrc` and
+  `~/.profile` now runs only if the file exists. `/home/stars` outside `data` is 287 MB.
+- **Deleted** the last merged remote branch (`koicha-nightsky`); `main` and `gh-pages`
+  remain.
+- **`waterloo-oam.pmtiles` had already gone**, on 2026-12-23 21:27:35 JST, one second
+  after an SSH login from the LAN; not done by this session. The source `waterloo-oam` now
+  answers 404. Catalog: 56 − 1 − 2 = 53.
 
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
