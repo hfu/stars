@@ -25,11 +25,11 @@ text is kept as history. Re-check anything that matters before acting on it.
 | Disk | one USB SSD (WD Elements SE, UAS) for OS and data; 579 GB of 1.8 TB used (33%) |
 | Martin | 2.0.0, user unit, `on_invalid: warn`; 53 tile sources, 11 styles, 4 sprites; last (re)start 2026-12-19 10:09 JST |
 | depot | Caddy 2.11.9, `file_server` over `/home/stars/data` |
-| cloudflared | 2026.12.1, system unit, tunnel shared with depot and SSH |
+| cloudflared | 2026.12.2, system unit, tunnel shared with depot and SSH |
 | SSD health | SMART `PASSED`, 0 media errors, 16% used (2026-12-17); read with `-d sntasmedia` |
 | Data directory | 41 `.pmtiles`; `plateau-mago-implicit/` subfolder served by depot only |
 | Journal | volatile (lost at every reboot) |
-| Updates | apt lists refresh daily; installing is a user-attended step; 5 pending on 2026-12-22 (`cloudflared` 2026.12.2, `bluez`, `libbluetooth3`, `libtalloc2`, `libwbclient0`) |
+| Updates | apt lists refresh daily; installing is a user-attended step; nothing pending on 2026-12-24 |
 
 Units, config, styles and monitoring scripts on the host were identical to this repo on
 2026-12-17 (see [systemd/README.md](../systemd/README.md)).
@@ -1352,6 +1352,12 @@ current, with no style drift and 18 of 20 pins matching.
 - **`waterloo-oam.pmtiles` had already gone**, on 2026-12-23 21:27:35 JST, one second
   after an SSH login from the LAN; not done by this session. The source `waterloo-oam` now
   answers 404. Catalog: 56 − 1 − 2 = 53.
+
+**OS update 2026-12-24 06:41 JST** (run by the user over the LAN): `cloudflared` 2026.12.2,
+`bluez`, `libbluetooth3`, `libtalloc2`, `libwbclient0` and `sudo`; `cloudflared` restarted
+at 06:41:45, system `running`, no reboot required.
+
+Open items are collected in [TODO.md](TODO.md).
 
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
