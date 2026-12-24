@@ -48,3 +48,4 @@
 {"ts":"2026-12-17T19:02:26Z","changes":[{"kind":"dataset_removed","id":"equaltiles-hokkaido-face1"},{"kind":"dataset_removed","id":"equaltiles-sapporo-face1"},{"kind":"dataset_changed","id":"dorayaki-nagasaki","fields":["bounds","name"]},{"kind":"file_removed","id":"equaltiles-hokkaido-face1","size":86873668},{"kind":"file_removed","id":"equaltiles-sapporo-face1","size":13942498}]}
 {"ts":"2026-12-19T19:02:33Z","changes":[{"kind":"dataset_changed","id":"openstreetmap_jp_planet","fields":["planetiler:osm:osmosisreplicationtime"]}]}
 {"ts":"2026-12-23T19:02:08Z","changes":[{"kind":"dataset_removed","id":"waterloo-oam"},{"kind":"file_removed","id":"waterloo-oam","size":7445626935}]}
+{"ts":"2026-12-24T19:01:56Z","changes":[{"kind":"dataset_removed","id":"bvmap-koicha-hokkaido"},{"kind":"dataset_removed","id":"bvmap-koicha-tokyo"},{"kind":"file_removed","id":"bvmap-koicha-hokkaido","size":3153480332},{"kind":"file_removed","id":"bvmap-koicha-tokyo","size":6374078}]}
