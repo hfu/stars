@@ -168,6 +168,29 @@ Applies to both gatekeeper roles above.
   all, since only a *new* source registration needs one. Still confirm directly with the
   user before treating a claimed prior approval for such a change as settled.
 
+## Pull requests for our own changes
+
+Adopted 2026-12-25 (the user's decision, confirmed in this repo's session): fix mistakes
+quickly rather than gate every merge on a person.
+
+- Changes made by this session go through a pull request. The agent reviews and merges its
+  own PR; no separate approval is needed.
+- Before merging: re-read the diff, run whatever checks exist, and write in the PR what was
+  verified and what was not. The repository is public, so check for secrets and private
+  material before pushing.
+- After merging: check what the merge publishes (CI, the dashboard, which deploys from
+  `monitoring/` on `main`). If it broke, revert or fix through another PR, record the
+  mistake, and tell the user briefly.
+- For changes that affect public data or production, a second review in a separate context
+  is recommended, not required.
+- **Exception:** a change that loosens this file's production rules is not merged without
+  the user's confirmation.
+- **Unchanged:** publishing, replacing or deleting data, rewriting history or force-pushing,
+  anything done on the production host, sending to outside people, and changes to cost,
+  permissions or settings still need the user's approval. Merging a style or config PR is
+  still not a deployment.
+- Pull requests from contributors keep the review checklist above.
+
 ## Current confirmed production state
 
 The short, dated summary is "Current state at a glance" in
