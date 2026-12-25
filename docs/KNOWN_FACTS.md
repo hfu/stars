@@ -1359,6 +1359,15 @@ at 06:41:45, system `running`, no reboot required.
 
 Open items are collected in [TODO.md](TODO.md).
 
+**Latitude of the served EqualTiles bundles (checked 2026-12-25).**
+`equaltiles-hokkaido-face1.mltv1` (made 2026-12-13) and `equaltiles-syowa-face8` have no
+`lat` key, in their manifests or in their PMTiles metadata (`healpix` holds only `scheme`,
+`face`, `tileY`). The specification now accepts `"lat": "authalic"` only
+(`hfu/equat` `documents/SPEC.md` section 5, following ET SPEC `e67760c`), so **neither is
+an EqualTiles bundle under the current specification**. That they use geodetic latitude is
+inferred from their age, not checked against the baking code. Both stay served under the
+same names (no link is to break); stopping or replacing them is the user's decision.
+
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
   port 3000).
