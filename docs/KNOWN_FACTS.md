@@ -1368,6 +1368,11 @@ an EqualTiles bundle under the current specification**. That they use geodetic l
 inferred from their age, not checked against the baking code. Both stay served under the
 same names (no link is to break); stopping or replacing them is the user's decision.
 
+**First data backup (2026-12-25/26).** All 28,227 regular files (613.7 GB) were copied to
+`slate` (`/Volumes/ngs/stars-backup/`) and every SHA-256 matched between host and copy, which
+also means the whole data directory read back from the SSD without error. Details and how to
+refresh: [TODO.md](TODO.md), "Backup".
+
 ### Practical implication for future changes
 - Restarting the Martin process affects only `stars.optgeo.org` (nothing else routes to
   port 3000).
