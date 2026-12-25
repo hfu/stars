@@ -178,6 +178,11 @@ quickly rather than gate every merge on a person.
 - Before merging: re-read the diff, run whatever checks exist, and write in the PR what was
   verified and what was not. The repository is public, so check for secrets and private
   material before pushing.
+- **Merge locally, not with `gh pr merge` or the GitHub button**: those author the commit as
+  the plain `hfu@users.noreply.github.com`, which belongs to another account. Use
+  `git merge --no-ff <branch>` on `main`, check `git log -1 --format='%ae %ce'` shows the
+  `18297+hfu@` form, then push. This applies to contributors' PRs too. Past commits are
+  not rewritten.
 - After merging: check what the merge publishes (CI, the dashboard, which deploys from
   `monitoring/` on `main`). If it broke, revert or fix through another PR, record the
   mistake, and tell the user briefly.

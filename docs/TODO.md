@@ -25,6 +25,13 @@ confirmation ([CLAUDE.md](../CLAUDE.md)).
 - [ ] Mark or remove target-design sections that look current (runbook backup, update and
       revert sections) and stale statements in KNOWN_FACTS and MARTIN_SOURCES.
 
+## EqualTiles bundles on geodetic latitude
+
+`equaltiles-hokkaido-face1.mltv1` and `equaltiles-syowa-face8` (see KNOWN_FACTS). The
+policy, relayed by sister sessions: remove geodetic bundles, data last. Keep serving them
+until the authalic versions are published and `hfu/bvmapet` reads those; then delete here,
+**with the user's separate confirmation**.
+
 ## 3. Attribution (needs a style deploy)
 
 - [ ] `std`: add the extra GSI credits required at zoom 5–8.
