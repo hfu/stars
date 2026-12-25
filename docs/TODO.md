@@ -27,10 +27,19 @@ confirmation ([CLAUDE.md](../CLAUDE.md)).
 
 ## EqualTiles bundles on geodetic latitude
 
-`equaltiles-hokkaido-face1.mltv1` and `equaltiles-syowa-face8` (see KNOWN_FACTS). The
-policy, relayed by sister sessions: remove geodetic bundles, data last. Keep serving them
-until the authalic versions are published and `hfu/bvmapet` reads those; then delete here,
-**with the user's separate confirmation**.
+To be removed **with the user's confirmation** (surveyed 2026-12-26, nothing changed yet).
+
+- **Files** in `/home/stars/data`: `equaltiles-hokkaido-face1.mltv1.pmtiles` and
+  `.manifest.json`, `equaltiles-syowa-face8.pmtiles` and `.manifest.json`. No entry in the
+  Martin config (found through `paths`), no style refers to them.
+- **Effect:** Martin drops the two sources by itself (no restart, as on 2026-12-17). The
+  `stars` tile URLs and `depot` file URLs stop working; cached copies may answer for up to
+  4 hours. No other source is affected.
+- **Copies:** all four are in the `slate` backup with matching SHA-256.
+- **Readers:** `hfu/bvmapet` now reads authalic bundles from Source Cooperative (read in
+  `src/regions.js`; checked in a browser by the sister session `equat`). Its published
+  `bundle/*.json` catalogs still list the old `stars` URLs. Other readers are unknown:
+  there is no request log.
 
 ## 3. Attribution (needs a style deploy)
 

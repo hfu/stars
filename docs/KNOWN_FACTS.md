@@ -1368,6 +1368,10 @@ an EqualTiles bundle under the current specification**. That they use geodetic l
 inferred from their age, not checked against the baking code. Both stay served under the
 same names (no link is to break); stopping or replacing them is the user's decision.
 
+*Added 2026-12-26:* the sister session `equat` reports that it confirmed both are geodetic,
+by comparing named points with the new authalic bundles (median 0.1 m when read as geodetic;
+14.2 km for Hokkaido and 9.5 km for Syowa when read as authalic).
+
 **First data backup (2026-12-25/26).** All 28,227 regular files (613.7 GB) were copied to
 `slate` (`/Volumes/ngs/stars-backup/`) and every SHA-256 matched between host and copy, which
 also means the whole data directory read back from the SSD without error. Details and how to
