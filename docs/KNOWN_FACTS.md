@@ -22,12 +22,12 @@ text is kept as history. Re-check anything that matters before acting on it.
 |---|---|
 | Host | Raspberry Pi 4B 8 GB, Debian 13 (Raspberry Pi OS), kernel 6.18.65 |
 | Network | eth0 1000 Mb/s, LAN `stars.local` = 192.168.50.244 |
-| Disk | one USB SSD (WD Elements SE, UAS) for OS and data; 579 GB of 1.8 TB used (33%) |
-| Martin | 2.0.0, user unit, `on_invalid: warn`; 53 tile sources, 11 styles, 4 sprites; last (re)start 2026-12-19 10:09 JST |
+| Disk | one USB SSD (WD Elements SE, UAS) for OS and data; 576 GB of 1.8 TB used (33%) (2026-12-26) |
+| Martin | 2.0.0, user unit, `on_invalid: warn`; 51 tile sources, 11 styles, 4 sprites; last (re)start 2026-12-19 10:09 JST |
 | depot | Caddy 2.11.9, `file_server` over `/home/stars/data` |
 | cloudflared | 2026.12.2, system unit, tunnel shared with depot and SSH |
 | SSD health | SMART `PASSED`, 0 media errors, 16% used (2026-12-17); read with `-d sntasmedia` |
-| Data directory | 41 `.pmtiles`; `plateau-mago-implicit/` subfolder served by depot only |
+| Data directory | 39 `.pmtiles` (2026-12-26); `plateau-mago-implicit/` subfolder served by depot only |
 | Journal | volatile (lost at every reboot) |
 | Updates | apt lists refresh daily; installing is a user-attended step; nothing pending on 2026-12-24 |
 
@@ -1371,6 +1371,13 @@ same names (no link is to break); stopping or replacing them is the user's decis
 *Added 2026-12-26:* the sister session `equat` reports that it confirmed both are geodetic,
 by comparing named points with the new authalic bundles (median 0.1 m when read as geodetic;
 14.2 km for Hokkaido and 9.5 km for Syowa when read as authalic).
+
+**Removed 2026-12-26 (the user's approval, given in this repo's session):** the two geodetic
+bundles, four files (`equaltiles-hokkaido-face1.mltv1` and `equaltiles-syowa-face8`, each
+`.pmtiles` and `.manifest.json`). Checked first: the old `bvmapet` catalogs were gone and the
+host's SHA-256 matched the backup. Martin dropped both sources without a restart: the catalog
+has **51** sources. No EqualTiles bundle is served now. Copies remain in the `slate` backup
+and, as reported by `equat`, in `~/equaltiles-g-archive-2026-12-25/stars/` on the user's Mac.
 
 **First data backup (2026-12-25/26).** All 28,227 regular files (613.7 GB) were copied to
 `slate` (`/Volumes/ngs/stars-backup/`) and every SHA-256 matched between host and copy, which
