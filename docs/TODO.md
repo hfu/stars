@@ -25,22 +25,6 @@ confirmation ([CLAUDE.md](../CLAUDE.md)).
 - [ ] Mark or remove target-design sections that look current (runbook backup, update and
       revert sections) and stale statements in KNOWN_FACTS and MARTIN_SOURCES.
 
-## EqualTiles bundles on geodetic latitude
-
-To be removed **with the user's confirmation** (surveyed 2026-12-26, nothing changed yet).
-
-- **Files** in `/home/stars/data`: `equaltiles-hokkaido-face1.mltv1.pmtiles` and
-  `.manifest.json`, `equaltiles-syowa-face8.pmtiles` and `.manifest.json`. No entry in the
-  Martin config (found through `paths`), no style refers to them.
-- **Effect:** Martin drops the two sources by itself (no restart, as on 2026-12-17). The
-  `stars` tile URLs and `depot` file URLs stop working; cached copies may answer for up to
-  4 hours. No other source is affected.
-- **Copies:** all four are in the `slate` backup with matching SHA-256.
-- **Readers:** `hfu/bvmapet` now reads authalic bundles from Source Cooperative (read in
-  `src/regions.js`; checked in a browser by the sister session `equat`). Its published
-  `bundle/*.json` catalogs still list the old `stars` URLs. Other readers are unknown:
-  there is no request log.
-
 ## 3. Attribution (needs a style deploy)
 
 - [ ] `std`: add the extra GSI credits required at zoom 5–8.
@@ -59,7 +43,7 @@ To be removed **with the user's confirmation** (surveyed 2026-12-26, nothing cha
 
 - [ ] Re-read SMART and compare `Power Cycles` with 96,275 (2026-12-17).
 - [ ] After the next reboot, check that Martin waited for the network and the catalog has
-      53 sources.
+      51 sources.
 - [ ] Martin 2.1.0; bootloader (EEPROM) update; Cloudflare "Bypass cache" rule for large
       files.
 - Deferred by decision: request logging.
